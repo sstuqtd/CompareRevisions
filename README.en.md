@@ -2,6 +2,19 @@
 
 Browse SVN history, compare two committed revisions and export changed files. The top-right menu switches between System, 简体中文 and English. Switching languages keeps your selection and report. SVN messages, paths, authors and file contents retain their original text.
 
+## Download v1.0.2
+
+Extract the archive for your platform and install the SVN command-line client separately (1.14 recommended).
+
+| Platform | Download |
+| --- | --- |
+| Windows x64 | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip) |
+| macOS 14+ · Apple Silicon | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip) |
+| macOS 14+ · Intel | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip) |
+| Linux x64 | [TAR.GZ](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz) |
+
+[Release notes](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.2) · [SHA-256 checksums](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+
 ## Interface
 
 In this sample repository, comparing r2 (A) with r5 (B) finds 12 differences. Select a change type to narrow the list or double-click a file to preview it.

@@ -5,6 +5,19 @@ A cross-platform desktop tool for comparing SVN revisions, featuring binary, CRC
 
 [English guide](README.en.md) · [开发指南](DEVELOPMENT.md)
 
+## 下载 v1.0.2
+
+选择对应平台的压缩包，解压后运行。请另行安装 SVN 命令行工具，推荐 1.14。
+
+| 平台 | 下载 |
+| --- | --- |
+| Windows x64 | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip) |
+| macOS 14+ · Apple Silicon | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip) |
+| macOS 14+ · Intel | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip) |
+| Linux x64 | [TAR.GZ](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz) |
+
+[版本说明](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.2) · [SHA-256 校验值](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+
 ## 中文说明
 
 浏览 SVN 日志，比较两个已提交的版本，按相对目录导出差异文件。支持工作副本目录、单个已版本化文件和 SVN 仓库 URL。
