@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:CompareRevisions" x:Class="CompareRevisions.SettingsWindow" Title="CompareRevisions - Settings"
+        Width="550" Height="584" MinWidth="480" MinHeight="430" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Grid RowDefinitions="*,Auto">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Spacing="12" Margin="16">
+        <StackPanel Orientation="Horizontal" Spacing="9" Margin="3,1">
+          <l:Glyph Kind="Settings" Width="19" Height="19" Foreground="{StaticResource Accent}"/>
+          <TextBlock Classes="title" Text="{DynamicResource L.Settings}"/>
+        </StackPanel>
+        <Border Classes="card" Padding="17,14">
+          <StackPanel Spacing="6">
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="{DynamicResource L.Effects}"/>
+            <CheckBox x:Name="AnimationToggle" Content="{DynamicResource L.Animation}" ToolTip.Tip="{DynamicResource L.AnimationHint}"/>
+            <Grid ColumnDefinitions="Auto,*,42" ColumnSpacing="14">
+              <CheckBox x:Name="SoundToggle" Content="{DynamicResource L.SwapSound}"/>
+              <Slider x:Name="Volume" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                      VerticalAlignment="Center" ToolTip.Tip="{DynamicResource L.Volume}" AutomationProperties.Name="{DynamicResource L.Volume}"/>
+              <TextBlock x:Name="VolumeText" Classes="hint" Grid.Column="2" HorizontalAlignment="Right"/>
+            </Grid>
+            <Border Background="{StaticResource Faint}" CornerRadius="7" Padding="12,16" Margin="0,4,0,1">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                <Grid>
+                  <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Border x:Name="SampleLeft" Background="#E7EFFF" CornerRadius="5" Padding="5,7" Width="86">
+                      <TextBlock x:Name="DemoA" Foreground="#2457C3" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                    </Border>
+                    <l:Glyph Kind="Swap" Foreground="{StaticResource Muted}"/>
+                    <Border x:Name="SampleRight" Background="#DCF4ED" CornerRadius="5" Padding="5,7" Width="86">
+                      <TextBlock x:Name="DemoB" Foreground="#087E71" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                    </Border>
+                  </StackPanel>
+                  <Canvas x:Name="DemoLayer" IsHitTestVisible="False"/>
+                </Grid>
+                <Button Grid.Column="2" x:Name="PreviewSwap" Click="PreviewClick" Padding="10,5">
+                  <StackPanel Orientation="Horizontal" Spacing="6"><l:Glyph Kind="Speaker"/><TextBlock Text="{DynamicResource L.TrySwap}"/></StackPanel>
+                </Button>
+              </Grid>
+            </Border>
+            <TextBlock x:Name="PreviewHint" Classes="hint" TextWrapping="Wrap" Text="{DynamicResource L.PreviewHint}"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Padding="17,14">
+          <StackPanel Spacing="3">
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="{DynamicResource L.PathHistory}"/>
+            <CheckBox x:Name="KeepOrder" Content="{DynamicResource L.FixedOrder}"/>
+            <TextBlock Classes="hint" Margin="28,0,0,4" TextWrapping="Wrap" Text="{DynamicResource L.FixedOrderHint}"/>
+            <CheckBox x:Name="ResetSize" Content="{DynamicResource L.ResetHistorySize}"/>
+            <TextBlock Classes="hint" Margin="28,0,0,2" TextWrapping="Wrap" Text="{DynamicResource L.ResetSizeHint}"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="16,11">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <TextBlock Classes="hint" Text="{DynamicResource L.SettingsLocal}" TextWrapping="Wrap"/>
+        <Button Grid.Column="1" x:Name="CancelSettings" IsCancel="True" Content="{DynamicResource L.Cancel}" Click="CancelClick"/>
+        <Button Grid.Column="2" x:Name="SaveSettings" Classes="primary" MinWidth="80" Content="{DynamicResource L.Save}" Click="SaveClick"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

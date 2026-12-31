@@ -1,0 +1,11 @@
+.tools/
+.vs/
+.idea/
+bin/
+obj/
+artifacts/
+dist/
+TestResults/
+*.user
+*.suo
+.DS_Store

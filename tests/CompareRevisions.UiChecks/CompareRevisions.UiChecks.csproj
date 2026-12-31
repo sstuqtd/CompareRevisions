@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/CompareRevisions/CompareRevisions.csproj" />
+    <Compile Include="../CompareRevisions.Checks/Fixture.cs" Link="Fixture.cs"/>
+  </ItemGroup>
+</Project>

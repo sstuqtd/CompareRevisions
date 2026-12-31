@@ -1,0 +1,275 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:CompareRevisions" x:Class="CompareRevisions.MainWindow"
+        Title="CompareRevisions" Width="1240" Height="840" MinWidth="950" MinHeight="600"
+        WindowStartupLocation="CenterScreen" KeyDown="WindowKeyDown" DragDrop.AllowDrop="True">
+  <Grid x:Name="Workspace" RowDefinitions="66,*,34">
+    <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="20,0">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="0,0,6,0">
+          <Border CornerRadius="9" Background="{StaticResource Accent}" Width="35" Height="35">
+            <Canvas Width="35" Height="35">
+              <Path Stroke="White" StrokeThickness="2.4" StrokeLineCap="Round" Data="M10 10V24 M25 10C25 18 10 16 10 24"/>
+              <Ellipse Canvas.Left="6.4" Canvas.Top="6.4" Width="7.2" Height="7.2" Fill="White"/>
+              <Ellipse Canvas.Left="20.7" Canvas.Top="5.7" Width="8.6" Height="8.6" Fill="#70F2CC"/>
+              <Ellipse Canvas.Left="6.4" Canvas.Top="20.4" Width="7.2" Height="7.2" Fill="White"/>
+            </Canvas>
+          </Border>
+          <TextBlock Text="CompareRevisions" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" LetterSpacing="-0.5"/>
+        </StackPanel>
+        <TextBox Grid.Column="1" x:Name="SourceBox" Watermark="{DynamicResource L.SourcePrompt}"
+                 Height="37" Padding="8,5" VerticalAlignment="Center" KeyDown="SourceKeyDown"
+                 ToolTip.Tip="{DynamicResource L.SourceTip}">
+          <TextBox.InnerLeftContent><l:Glyph Kind="Branch" Foreground="{StaticResource Muted}" Margin="12,0,0,0"/></TextBox.InnerLeftContent>
+          <TextBox.InnerRightContent>
+            <Button x:Name="RecentButton" Classes="flat" Margin="2,0" Click="RecentClick" ToolTip.Tip="{DynamicResource L.Recent}">
+              <l:Glyph Kind="ChevronDown"/>
+            </Button>
+          </TextBox.InnerRightContent>
+        </TextBox>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="9">
+          <Button x:Name="BrowseButton" Click="BrowseClick" Height="37">
+            <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Folder"/><TextBlock Text="{DynamicResource L.Browse}"/></StackPanel>
+          </Button>
+          <Button x:Name="LoadButton" Classes="primary" Click="LoadClick" Height="37" ToolTip.Tip="{DynamicResource L.RefreshTip}">
+            <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Refresh"/><TextBlock Text="{DynamicResource L.LoadLog}"/></StackPanel>
+          </Button>
+          <ComboBox x:Name="LanguageBox" Width="110" Height="37" Padding="10,4" VerticalAlignment="Center"
+                    VerticalContentAlignment="Center" FontSize="13" BorderBrush="#D3DDEB" Background="White"
+                    ToolTip.Tip="{DynamicResource L.Language}" SelectionChanged="LanguageChanged">
+            <ComboBoxItem Content="{DynamicResource L.LanguageAuto}"/>
+            <ComboBoxItem Content="简体中文"/>
+            <ComboBoxItem Content="English"/>
+          </ComboBox>
+          <Button x:Name="SettingsButton" Click="SettingsClick" Width="37" Height="37" Padding="0"
+                  ToolTip.Tip="{DynamicResource L.Settings}" AutomationProperties.Name="{DynamicResource L.Settings}">
+            <l:Glyph Kind="Settings" Width="19" Height="19"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" Margin="18,14,18,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="0.92*" MinHeight="134"/>
+        <RowDefinition Height="10"/>
+        <RowDefinition Height="1.38*" MinHeight="248"/>
+      </Grid.RowDefinitions>
+      <Border Classes="card">
+        <Grid RowDefinitions="54,*">
+          <Grid Margin="16,0,12,0" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Classes="title" Text="{DynamicResource L.History}"/>
+              <Border Background="{StaticResource Faint}" CornerRadius="5" Padding="8,3" VerticalAlignment="Center">
+                <TextBlock x:Name="LogCount" Text="{DynamicResource L.NoLogs}" Classes="hint"/>
+              </Border>
+            </StackPanel>
+            <TextBlock x:Name="LogTip" Classes="hint" Grid.Column="1" TextTrimming="CharacterEllipsis" Margin="5,0"
+                       Text="{DynamicResource L.LogTip}"/>
+            <TextBox Grid.Column="2" x:Name="LogSearch" Classes="search" Width="234" Watermark="{DynamicResource L.SearchLog}"
+                     VerticalAlignment="Center" TextChanged="LogSearchChanged">
+              <TextBox.InnerLeftContent><l:Glyph Kind="Search" Foreground="{StaticResource Subtle}" Margin="10,0,0,0"/></TextBox.InnerLeftContent>
+            </TextBox>
+            <Button Grid.Column="3" x:Name="MoreButton" Click="MoreClick" Classes="link" IsEnabled="False">
+              <StackPanel Orientation="Horizontal" Spacing="5"><l:Glyph Kind="ArrowDown" Width="15" Height="15"/><TextBlock Text="{DynamicResource L.LoadMore}"/></StackPanel>
+            </Button>
+          </Grid>
+          <DataGrid Grid.Row="1" x:Name="LogGrid" AutoGenerateColumns="False"
+                    SelectionChanged="LogSelectionChanged" DoubleTapped="LogDoubleTapped" KeyDown="LogKeyDown">
+            <DataGrid.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="{DynamicResource L.ComparePrevious}" Click="ComparePreviousClick"/>
+                <MenuItem Header="{DynamicResource L.CompareSelected}" Click="CompareClick"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource L.SetA}" Click="SetAClick"/>
+                <MenuItem Header="{DynamicResource L.SetB}" Click="SetBClick"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource L.FullMessage}" Click="LogDetailsClick"/>
+                <MenuItem Header="{DynamicResource L.CopyRevision}" Click="CopyRevisionClick"/>
+                <MenuItem Header="{DynamicResource L.CopyMessage}" Click="CopyMessageClick"/>
+              </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Revision" Width="140" MinWidth="105" SortMemberPath="Revision">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:LogRow">
+                    <Grid ColumnDefinitions="*,Auto" Margin="13,0,10,0">
+                      <TextBlock Text="{Binding DisplayRevision}" Foreground="#2355B7" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                      <Border Grid.Column="1" IsVisible="{Binding IsMarked}" Background="{Binding Marker}" CornerRadius="5" MinWidth="21" Padding="5,0" Height="20" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Side}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                      </Border>
+                    </Grid>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Author" Width="156" MinWidth="90" SortMemberPath="Author">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:LogRow"><TextBlock Classes="cell" Text="{Binding Author}" ToolTip.Tip="{Binding Author}"/></DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Date" Width="200" MinWidth="120" SortMemberPath="Date">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:LogRow"><TextBlock Classes="cell" Text="{Binding Date}" Foreground="#576984"/></DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Message" Width="*" MinWidth="190" SortMemberPath="Message">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:LogRow">
+                    <TextBlock Classes="cell" Text="{Binding Summary}">
+                      <ToolTip.Tip><TextBlock Text="{Binding Message}" TextWrapping="Wrap" MaxWidth="640" MaxHeight="320"/></ToolTip.Tip>
+                    </TextBlock>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+          <StackPanel Grid.Row="1" x:Name="LogEmpty" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      Margin="0,32,0,0" Spacing="7" IsHitTestVisible="False">
+            <l:Glyph Kind="History" Foreground="#92A6C7" Width="32" Height="32" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="LogEmptyTitle" Text="{DynamicResource L.OpenSource}" Foreground="#475B79" FontWeight="Medium" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="LogEmptyTip" Text="{DynamicResource L.DropTip}" Classes="hint" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <GridSplitter Grid.Row="1" Background="Transparent" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <GridSplitter.Template>
+          <ControlTemplate><Border Background="Transparent"><Border Background="#C9D3E3" Height="3" Width="44" CornerRadius="2" VerticalAlignment="Center"/></Border></ControlTemplate>
+        </GridSplitter.Template>
+      </GridSplitter>
+      <Grid Grid.Row="2" RowDefinitions="Auto,10,*">
+      <Border Classes="card" Padding="14,12">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+          <Grid x:Name="RevisionControls">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <TextBox x:Name="RevisionA" Width="116" Watermark="{DynamicResource L.Revision}" Height="36" Padding="7,4"
+                     TextChanged="RevisionTextChanged" KeyDown="RevisionKeyDown" ToolTip.Tip="{DynamicResource L.StartTip}">
+              <TextBox.InnerLeftContent>
+                <Border Background="#E7EFFF" CornerRadius="4" Margin="7,0,0,0" Width="23" Height="22" VerticalAlignment="Center">
+                  <TextBlock Text="A" Foreground="#2457C3" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+              </TextBox.InnerLeftContent>
+            </TextBox>
+            <Button x:Name="SwapButton" Classes="flat" Padding="5,5" ToolTip.Tip="{DynamicResource L.Swap}" Click="SwapClick">
+              <l:Glyph Kind="Swap" Width="18" Height="18"/>
+            </Button>
+            <TextBox x:Name="RevisionB" Width="116" Watermark="{DynamicResource L.Revision}" Height="36" Padding="7,4"
+                     TextChanged="RevisionTextChanged" KeyDown="RevisionKeyDown" ToolTip.Tip="{DynamicResource L.EndTip}">
+              <TextBox.InnerLeftContent>
+                <Border Background="#DCF4ED" CornerRadius="4" Margin="7,0,0,0" Width="23" Height="22" VerticalAlignment="Center">
+                  <TextBlock Text="B" Foreground="#087E71" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+              </TextBox.InnerLeftContent>
+            </TextBox>
+          </StackPanel>
+          <Canvas x:Name="SwapLayer" IsHitTestVisible="False"/>
+          </Grid>
+          <StackPanel x:Name="Modes" Grid.Column="1" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+            <RadioButton x:Name="CrcMode" GroupName="Mode" Content="{DynamicResource L.Crc}" IsCheckedChanged="ModeChanged" ToolTip.Tip="{DynamicResource L.CrcTip}"/>
+            <RadioButton x:Name="BinaryMode" GroupName="Mode" Content="{DynamicResource L.Binary}" IsCheckedChanged="ModeChanged" ToolTip.Tip="{DynamicResource L.BinaryTip}"/>
+            <RadioButton x:Name="RulesMode" GroupName="Mode" Content="{DynamicResource L.Rules}" IsCheckedChanged="ModeChanged" ToolTip.Tip="{DynamicResource L.RulesTip}"/>
+          </StackPanel>
+          <Button Grid.Column="2" Height="36" x:Name="OptionsButton" Click="OptionsClick" Padding="11,6">
+            <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Filter"/><TextBlock x:Name="OptionsLabel" Text="{DynamicResource L.Options}"/></StackPanel>
+          </Button>
+          <Button Grid.Column="3" Height="36" x:Name="CompareButton" Classes="primary" Click="CompareClick" Padding="17,6">
+            <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Compare"/><TextBlock Text="{DynamicResource L.Compare}"/></StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="2" Classes="card">
+        <Grid RowDefinitions="52,37,*">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="16,0,14,0" ColumnSpacing="12">
+            <TextBlock Text="{DynamicResource L.Files}" Classes="title"/>
+            <TextBlock Grid.Column="1" x:Name="ResultCaption" Text="{DynamicResource L.ResultsTip}" Classes="hint" TextTrimming="CharacterEllipsis"/>
+            <TextBox Grid.Column="2" x:Name="FileSearch" Classes="search" Width="218" Watermark="{DynamicResource L.SearchFiles}"
+                     VerticalAlignment="Center" TextChanged="FileSearchChanged">
+              <TextBox.InnerLeftContent><l:Glyph Kind="Search" Foreground="{StaticResource Subtle}" Margin="10,0,0,0"/></TextBox.InnerLeftContent>
+            </TextBox>
+            <Button Grid.Column="3" x:Name="ExportButton" Click="ExportClick" Height="34" IsEnabled="False" ToolTip.Tip="{DynamicResource L.ExportTip}">
+              <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Download"/><TextBlock Text="{DynamicResource L.Export}"/></StackPanel>
+            </Button>
+          </Grid>
+          <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="9,0,10,8" x:Name="Filters" Spacing="3"/>
+          <DataGrid Grid.Row="2" x:Name="FileGrid" AutoGenerateColumns="False"
+                    DoubleTapped="FileDoubleTapped" KeyDown="FileKeyDown" SelectionChanged="FileSelectionChanged">
+            <DataGrid.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="{DynamicResource L.Preview}" Click="PreviewClick"/>
+                <MenuItem Header="{DynamicResource L.ViewProperties}" Click="PropertiesClick"/>
+                <MenuItem Header="{DynamicResource L.CopyPath}" Click="CopyPathClick"/>
+                <MenuItem Header="{DynamicResource L.ExportSelection}" Click="ExportSelectionClick"/>
+                <Separator/>
+                <MenuItem Header="{DynamicResource L.IgnorePath}" Click="IgnorePathClick"/>
+                <MenuItem Header="{DynamicResource L.IgnoreParent}" Click="IgnoreFolderClick"/>
+                <MenuItem Header="{DynamicResource L.IgnoreSuffix}" Click="IgnoreSuffixClick"/>
+                <MenuItem Header="{DynamicResource L.ManageFilters}" Click="OptionsClick"/>
+              </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Status" Width="114" MinWidth="97" SortMemberPath="Value.Kind">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:FileRow">
+                    <Border Margin="13,0" Padding="9,2" Height="22" CornerRadius="5" HorizontalAlignment="Left"
+                            VerticalAlignment="Center" Background="{Binding BadgeBackground}">
+                      <TextBlock FontSize="12" VerticalAlignment="Center" FontWeight="Medium" Text="{Binding Value.Label}" Foreground="{Binding BadgeText}"/>
+                    </Border>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Path" Width="1.45*" MinWidth="230" SortMemberPath="Path">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:FileRow">
+                    <Grid ColumnDefinitions="17,*" ColumnSpacing="8" Margin="12,0">
+                      <l:Glyph Kind="{Binding Icon}" Width="16" Height="16" Foreground="#7C8FAB"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Path}" ToolTip.Tip="{Binding Path}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </Grid>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="SizeA" Width="106" MinWidth="70" SortMemberPath="Value.LengthA">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:FileRow"><TextBlock Classes="cell" Text="{Binding Value.SizeA}" Foreground="#576984"/></DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="SizeB" Width="106" MinWidth="70" SortMemberPath="Value.LengthB">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:FileRow"><TextBlock Classes="cell" Text="{Binding Value.SizeB}" Foreground="#576984"/></DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Result" Width="*" MinWidth="200" SortMemberPath="Detail">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="l:FileRow">
+                    <TextBlock Classes="cell" Text="{Binding Detail}" Foreground="#52627A">
+                      <ToolTip.Tip><TextBlock Text="{Binding Value.Detail}" TextWrapping="Wrap" MaxWidth="600" MaxHeight="320"/></ToolTip.Tip>
+                    </TextBlock>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+          <StackPanel Grid.Row="2" x:Name="FileEmpty" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      Margin="0,32,0,0" Spacing="7" IsHitTestVisible="False">
+            <l:Glyph Kind="Compare" Foreground="#92A6C7" Width="32" Height="32" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="FileEmptyTitle" Text="{DynamicResource L.Choose}" Foreground="#475B79" FontWeight="Medium" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="FileEmptyTip" Text="{DynamicResource L.ChooseTip}" Classes="hint" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      </Grid>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" Margin="22,0" ColumnSpacing="10">
+      <Ellipse x:Name="StatusDot" Fill="#8394AD" Width="7" Height="7" VerticalAlignment="Center"/>
+      <TextBlock Grid.Column="1" x:Name="Status" Classes="hint" Text="{DynamicResource L.Ready}" TextTrimming="CharacterEllipsis"/>
+      <Button Grid.Column="2" x:Name="OpenFolderButton" IsVisible="False" Click="OpenFolderClick" Classes="link" Content="{DynamicResource L.OpenFolder}"/>
+      <ProgressBar Grid.Column="3" x:Name="Progress" VerticalAlignment="Center" Width="165" Height="5" IsVisible="False"/>
+      <Button Grid.Column="4" x:Name="CancelButton" IsVisible="False" Classes="link" Click="CancelClick" Content="{DynamicResource L.Cancel}"/>
+      <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="5">
+        <l:Glyph Kind="Lock" Foreground="{StaticResource Subtle}" Width="13" Height="13"/>
+        <TextBlock Classes="hint" x:Name="ReadOnlyLabel" Text="{DynamicResource L.ReadOnly}"/>
+      </StackPanel>
+    </Grid>
+    <l:RecentPathsPanel x:Name="RecentPaths" Grid.RowSpan="3" IsVisible="False" ZIndex="10"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
+  </Grid>
+</Window>

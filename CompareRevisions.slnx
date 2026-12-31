@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CompareRevisions.Core/CompareRevisions.Core.csproj"/>
+    <Project Path="src/CompareRevisions/CompareRevisions.csproj"/>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CompareRevisions.Checks/CompareRevisions.Checks.csproj"/>
+    <Project Path="tests/CompareRevisions.UiChecks/CompareRevisions.UiChecks.csproj"/>
+  </Folder>
+</Solution>

@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:CompareRevisions" x:Class="CompareRevisions.RecentPathsPanel"
+             KeyboardNavigation.TabNavigation="Cycle" KeyDown="PanelKeyDown">
+  <UserControl.Styles>
+    <Style Selector="Button.action">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Width" Value="28"/>
+      <Setter Property="Height" Value="30"/>
+    </Style>
+    <Style Selector="Grid.entry:pointerover">
+      <Setter Property="Background" Value="#F0F5FF"/>
+    </Style>
+    <Style Selector="Button.action l|Glyph">
+      <Setter Property="Width" Value="15"/>
+      <Setter Property="Height" Value="15"/>
+    </Style>
+  </UserControl.Styles>
+  <Border Background="White" BorderThickness="1" BorderBrush="#CFD9E9" CornerRadius="9" BoxShadow="0 6 20 1 #23243960">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="12,5,7,5" ColumnSpacing="3">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <l:Glyph Kind="History" Foreground="{StaticResource Accent}"/>
+          <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" x:Name="Heading" FontSize="13"/>
+        </StackPanel>
+        <Button Classes="flat action" Grid.Column="1" x:Name="NewPath" Click="AddClick" ToolTip.Tip="{DynamicResource L.AddPath}" AutomationProperties.Name="{DynamicResource L.AddPath}"><l:Glyph Kind="Plus"/></Button>
+        <Button Classes="link" Grid.Column="2" x:Name="AutoSizeButton" Click="AutoSizeClick" Content="{DynamicResource L.AutoSize}"/>
+        <Button Classes="flat action" Grid.Column="3" Click="CloseClick" ToolTip.Tip="{DynamicResource L.Close}" AutomationProperties.Name="{DynamicResource L.Close}"><l:Glyph Kind="Close"/></Button>
+      </Grid>
+      <ScrollViewer Grid.Row="1" x:Name="PathScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="PathList">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="l:RecentPathRow">
+              <Border BorderBrush="#ECF0F6" BorderThickness="0,1,0,0">
+                <Grid Classes="entry" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" MinHeight="44" Background="Transparent">
+                  <Button Classes="flat" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                          Padding="12,9,4,9" Click="LoadClick" ToolTip.Tip="{Binding Path}" AutomationProperties.Name="{Binding Path}">
+                    <TextBlock Text="{Binding Path}" TextWrapping="Wrap" FontSize="13" LineHeight="19" Foreground="{StaticResource Ink}"/>
+                  </Button>
+                  <Button Grid.Column="1" Classes="flat action" Click="MoveUp" IsEnabled="{Binding CanUp}" ToolTip.Tip="{DynamicResource L.MoveUp}" AutomationProperties.Name="{DynamicResource L.MoveUp}"><l:Glyph Kind="ArrowUp"/></Button>
+                  <Button Grid.Column="2" Classes="flat action" Click="MoveDown" IsEnabled="{Binding CanDown}" ToolTip.Tip="{DynamicResource L.MoveDown}" AutomationProperties.Name="{DynamicResource L.MoveDown}"><l:Glyph Kind="ArrowDown"/></Button>
+                  <Button Grid.Column="3" Classes="flat action" Click="CopyClick" ToolTip.Tip="{DynamicResource L.CopyFullPath}" AutomationProperties.Name="{DynamicResource L.CopyFullPath}"><l:Glyph Kind="Copy"/></Button>
+                  <Button Grid.Column="4" Classes="flat action" Click="EditClick" ToolTip.Tip="{DynamicResource L.EditPath}" AutomationProperties.Name="{DynamicResource L.EditPath}"><l:Glyph Kind="Edit"/></Button>
+                  <Button Grid.Column="5" Classes="flat action" Margin="0,0,6,0" Click="RemoveClick" ToolTip.Tip="{DynamicResource L.RemovePath}" AutomationProperties.Name="{DynamicResource L.RemovePath}"><l:Glyph Kind="Trash"/></Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <TextBlock x:Name="NoPaths" Grid.Row="1" Text="{DynamicResource L.NoRecent}" Classes="hint" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="16,14"/>
+      <Grid Grid.Row="1" x:Name="Editor" IsVisible="False" Margin="12,2,12,9" RowDefinitions="*,Auto" RowSpacing="8">
+        <TextBox x:Name="PathEditor" TextWrapping="Wrap" MinHeight="70" MaxHeight="150" Watermark="{DynamicResource L.SourcePrompt}"
+                 VerticalContentAlignment="Top" KeyDown="EditorKeyDown"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+          <Button Classes="flat" x:Name="CancelEdit" Click="CancelClick" Content="{DynamicResource L.Cancel}"/>
+          <Button Classes="primary" x:Name="SavePath" Click="SaveClick" Content="{DynamicResource L.Save}"/>
+        </StackPanel>
+      </Grid>
+      <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="#F7F9FC" CornerRadius="0,0,9,9">
+        <Grid ColumnDefinitions="*,Auto,Auto" Margin="12,0,0,0" MinHeight="32">
+          <TextBlock x:Name="HistoryNote" Classes="hint" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="11" Margin="0,5"/>
+          <Button Grid.Column="1" x:Name="UndoPath" Classes="link" Click="UndoClick" Content="{DynamicResource L.Undo}" IsVisible="False"/>
+          <Border Grid.Column="2" Width="26" Background="Transparent" Cursor="BottomRightCorner" x:Name="Grip"
+                  PointerPressed="ResizeStart" PointerMoved="ResizeMove" PointerReleased="ResizeEnd"
+                  PointerCaptureLost="ResizeLost" ToolTip.Tip="{DynamicResource L.ResizeHistory}">
+            <l:Glyph Kind="Resize" Foreground="{StaticResource Subtle}" Width="15" Height="15" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

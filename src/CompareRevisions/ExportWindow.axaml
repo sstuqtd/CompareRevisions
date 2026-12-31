@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CompareRevisions.ExportWindow" Title="CompareRevisions - Export" Width="620" Height="506"
+        MinWidth="550" MinHeight="480" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="White">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="23,18,23,18">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+      <TextBlock Classes="title" Text="{DynamicResource L.Export}"/>
+      <TextBlock x:Name="Caption" Grid.Column="1" Classes="hint" HorizontalAlignment="Right"/>
+    </Grid>
+    <TextBlock Grid.Row="1" Text="{DynamicResource L.Scope}" FontWeight="Medium" Margin="0,19,0,4"/>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="15">
+      <RadioButton x:Name="All" GroupName="Scope" IsCheckedChanged="ChoiceChanged"/>
+      <RadioButton x:Name="VisibleRows" GroupName="Scope" IsCheckedChanged="ChoiceChanged"/>
+      <RadioButton x:Name="Selected" GroupName="Scope" IsCheckedChanged="ChoiceChanged"/>
+    </StackPanel>
+    <TextBlock Grid.Row="3" Text="{DynamicResource L.ExportContent}" FontWeight="Medium" Margin="0,14,0,8"/>
+    <ComboBox Grid.Row="4" x:Name="ContentMode" HorizontalAlignment="Stretch" SelectionChanged="ChoiceChanged" MinHeight="36"/>
+    <TextBlock Grid.Row="5" Text="{DynamicResource L.Destination}" FontWeight="Medium" Margin="0,17,0,8"/>
+    <Grid Grid.Row="6" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <TextBox x:Name="Destination" Watermark="{DynamicResource L.DestinationHint}" VerticalAlignment="Center"/>
+      <Button Grid.Column="1" Content="{DynamicResource L.BrowseMore}" Click="BrowseClick"/>
+    </Grid>
+    <Border Grid.Row="7" Background="#F2F6FE" CornerRadius="7" Padding="14,12" Margin="0,15,0,16">
+      <StackPanel Spacing="6" VerticalAlignment="Center">
+        <TextBlock x:Name="Summary" FontWeight="Medium" FontSize="13" TextWrapping="Wrap" Foreground="#24436F"/>
+        <TextBlock Classes="hint" TextWrapping="Wrap" LineHeight="19" Text="{DynamicResource L.ExportInfo}"/>
+        <TextBlock x:Name="Warning" IsVisible="False" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource Danger}"/>
+      </StackPanel>
+    </Border>
+    <Grid Grid.Row="8" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+      <TextBlock x:Name="Problem" Classes="hint" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
+      <Button Grid.Column="1" MinWidth="80" Content="{DynamicResource L.Cancel}" IsCancel="True" Click="CancelClick"/>
+      <Button Grid.Column="2" x:Name="Confirm" Classes="primary" MinWidth="110" Content="{DynamicResource L.StartExport}" Click="ConfirmClick"/>
+    </Grid>
+  </Grid>
+</Window>

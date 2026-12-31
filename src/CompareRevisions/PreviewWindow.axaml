@@ -1,0 +1,163 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:CompareRevisions" x:Class="CompareRevisions.PreviewWindow"
+        Title="CompareRevisions - Preview" Width="1180" Height="730" MinWidth="850" MinHeight="450"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" KeyDown="PreviewKeyDown">
+  <Window.Resources>
+    <DrawingBrush x:Key="Checkerboard" TileMode="Tile" DestinationRect="0,0,20,20" Stretch="Fill">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="White" Geometry="M0,0 H20 V20 H0 Z"/>
+          <GeometryDrawing Brush="#E3E8F0" Geometry="M0,0 H10 V10 H0 Z M10,10 H20 V20 H10 Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="MinHeight" Value="25"/>
+      <Setter Property="Height" Value="25"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.indicator">
+      <Setter Property="Background" Value="#265EDC"/>
+    </Style>
+    <Style Selector="TextBlock.number">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="#677A93"/>
+      <Setter Property="Margin" Value="3,0,9,0"/>
+    </Style>
+    <Style Selector="TextBlock.code">
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Height" Value="25"/>
+      <Setter Property="LineHeight" Value="25"/>
+      <Setter Property="Margin" Value="9,0,0,0"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,42">
+    <Border Background="White" BorderThickness="0,0,0,1" BorderBrush="{StaticResource Line}" Padding="18,14,18,11">
+      <Grid RowDefinitions="Auto,Auto" RowSpacing="12">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+          <l:Glyph Kind="File" Foreground="{StaticResource Accent}" Width="21" Height="21"/>
+          <TextBlock Grid.Column="1" Classes="title" x:Name="FileName" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Grid.Column="2" Classes="hint" x:Name="Result" MaxWidth="345" TextTrimming="CharacterEllipsis"/>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+          <StackPanel Orientation="Horizontal" Spacing="3" x:Name="ViewButtons">
+            <Button Classes="filter" x:Name="AutoView" Content="{DynamicResource L.Contents}" Click="ViewChanged"/>
+            <Button Classes="filter" x:Name="HexView" Content="{DynamicResource L.Hex}" Click="ViewChanged"/>
+            <Button Classes="filter" x:Name="PropertyView" Content="{DynamicResource L.SvnProps}" Click="ViewChanged"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" x:Name="TextOptions" Orientation="Horizontal" Spacing="14">
+            <CheckBox x:Name="ApplyRules" Content="{DynamicResource L.ApplyRules}" IsCheckedChanged="OptionChanged"/>
+            <CheckBox x:Name="Spaces" Content="{DynamicResource L.ShowSpace}" IsCheckedChanged="OptionChanged"/>
+          </StackPanel>
+          <StackPanel x:Name="DiffNavigation" Orientation="Horizontal" Grid.Column="2" Spacing="8">
+            <TextBlock x:Name="DiffCount" Classes="hint" Margin="0,0,3,0"/>
+            <Button x:Name="Prev" Click="PrevClick" ToolTip.Tip="{DynamicResource L.PrevTip}" Padding="10,5">
+              <StackPanel Orientation="Horizontal" Spacing="5"><l:Glyph Kind="ArrowUp"/><TextBlock Text="{DynamicResource L.Prev}"/></StackPanel>
+            </Button>
+            <Button x:Name="Next" Click="NextClick" ToolTip.Tip="{DynamicResource L.NextTip}" Padding="10,5">
+              <StackPanel Orientation="Horizontal" Spacing="5"><l:Glyph Kind="ArrowDown"/><TextBlock Text="{DynamicResource L.Next}"/></StackPanel>
+            </Button>
+          </StackPanel>
+          <StackPanel Grid.Column="2" x:Name="ZoomButtons" IsVisible="False" Orientation="Horizontal" Spacing="5">
+            <Button Classes="filter" x:Name="ZoomFit" Content="{DynamicResource L.ImageFit}" Click="ZoomClick"/>
+            <Button Classes="filter" x:Name="ZoomActual" Content="100%" Click="ZoomClick" ToolTip.Tip="{DynamicResource L.ImageActual}"/>
+            <Border Width="1" Height="19" Margin="6,0" Background="{StaticResource Line}"/>
+            <Button x:Name="ZoomOut" Content="−" Width="34" Padding="0" FontSize="18" Click="ZoomClick" ToolTip.Tip="{DynamicResource L.ZoomOut}"/>
+            <TextBlock x:Name="ZoomLabel" Width="62" TextAlignment="Center" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold"/>
+            <Button x:Name="ZoomIn" Content="+" Width="34" Padding="0" FontSize="18" Click="ZoomClick" ToolTip.Tip="{DynamicResource L.ZoomIn}"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" Classes="card" Margin="14,12,14,0">
+      <Grid RowDefinitions="39,*,Auto">
+        <Grid ColumnDefinitions="*,*" Background="#F6F8FC">
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="15,0">
+            <TextBlock x:Name="TitleA" Foreground="#215ECB" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock x:Name="InfoA" Classes="hint"/>
+          </StackPanel>
+          <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{StaticResource Line}" Padding="15,0">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock x:Name="TitleB" Foreground="#087E71" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <TextBlock x:Name="InfoB" Classes="hint"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <ListBox x:Name="Lines" Grid.Row="1" BorderThickness="0" Background="White" Padding="0" SelectionMode="Multiple"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 SelectionChanged="SelectionChanged">
+          <ListBox.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{DynamicResource L.CopyA}" Click="CopyAClick"/>
+              <MenuItem Header="{DynamicResource L.CopyB}" Click="CopyBClick"/>
+            </ContextMenu>
+          </ListBox.ContextMenu>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="l:PreviewRow">
+              <Grid ColumnDefinitions="*,*" ClipToBounds="True">
+                <Grid ColumnDefinitions="Auto,*" Background="{Binding Left.Fill}">
+                  <Border Width="{Binding NumberWidth}" Background="#090C3264" BorderThickness="0,0,1,0" BorderBrush="#DCE5F1">
+                    <TextBlock Text="{Binding Line.NumberA}" Classes="number"/>
+                  </Border>
+                  <Canvas Grid.Column="1" ClipToBounds="True">
+                    <TextBlock Classes="code" RenderTransform="{Binding Scroll}">
+                      <Run Text="{Binding Left.Prefix}"/><Run Text="{Binding Left.Change}" Background="{Binding Left.Highlight}"/><Run Text="{Binding Left.Suffix}"/>
+                    </TextBlock>
+                  </Canvas>
+                  <Border Classes="indicator" Width="3" HorizontalAlignment="Left"/>
+                </Grid>
+                <Grid Grid.Column="1" ColumnDefinitions="Auto,*" Background="{Binding Right.Fill}">
+                  <Border Width="{Binding NumberWidth}" Background="#090C3264" BorderThickness="1,0,1,0" BorderBrush="#DCE5F1">
+                    <TextBlock Text="{Binding Line.NumberB}" Classes="number"/>
+                  </Border>
+                  <Canvas Grid.Column="1" ClipToBounds="True">
+                    <TextBlock Classes="code" RenderTransform="{Binding Scroll}">
+                      <Run Text="{Binding Right.Prefix}"/><Run Text="{Binding Right.Change}" Background="{Binding Right.Highlight}"/><Run Text="{Binding Right.Suffix}"/>
+                    </TextBlock>
+                  </Canvas>
+                  <Border Classes="indicator" Width="3" HorizontalAlignment="Left"/>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Grid x:Name="ImagePanes" Grid.Row="1" ColumnDefinitions="*,1,*" Background="#F1F4F9" IsVisible="False">
+          <Canvas x:Name="PaneA" ClipToBounds="True" Background="Transparent">
+            <Border x:Name="FrameA" Background="{StaticResource Checkerboard}" RenderTransformOrigin="50%,50%">
+              <Image x:Name="ImageA" Stretch="Fill"/>
+            </Border>
+          </Canvas>
+          <TextBlock x:Name="ImageNoteA" Classes="hint" IsHitTestVisible="False" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="30,0"/>
+          <Border Grid.Column="1" Background="{StaticResource Line}"/>
+          <Canvas Grid.Column="2" x:Name="PaneB" ClipToBounds="True" Background="Transparent">
+            <Border x:Name="FrameB" Background="{StaticResource Checkerboard}" RenderTransformOrigin="50%,50%">
+              <Image x:Name="ImageB" Stretch="Fill"/>
+            </Border>
+          </Canvas>
+          <TextBlock Grid.Column="2" x:Name="ImageNoteB" Classes="hint" IsHitTestVisible="False" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Margin="30,0"/>
+        </Grid>
+        <TextBlock x:Name="Empty" Text="{DynamicResource L.ReadingFiles}" Classes="hint" Grid.Row="1" HorizontalAlignment="Center"
+                   TextWrapping="Wrap" MaxWidth="640" IsHitTestVisible="False"/>
+        <ScrollBar Grid.Row="2" x:Name="Horizontal" Orientation="Horizontal" IsVisible="False" ValueChanged="HorizontalChanged"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="11" Margin="18,0">
+      <TextBlock x:Name="Footnote" Classes="hint" TextTrimming="CharacterEllipsis"/>
+      <StackPanel x:Name="PageButtons" IsVisible="False" Grid.Column="1" Orientation="Horizontal" Spacing="4">
+        <Button Classes="link" Content="{DynamicResource L.PrevPage}" x:Name="PageBack" Click="PageBackClick"/>
+        <Button Classes="link" Content="{DynamicResource L.NextPage}" x:Name="PageForward" Click="PageForwardClick"/>
+      </StackPanel>
+      <Button Grid.Column="2" Content="{DynamicResource L.Close}" Click="CloseClick" Classes="flat" IsCancel="True"/>
+    </Grid>
+  </Grid>
+</Window>
