@@ -11,6 +11,19 @@ A cross-platform desktop tool for comparing SVN revisions, featuring binary, CRC
 
 右上角可切换 **跟随系统、简体中文、English**。跟随系统时中文环境使用简体中文，其他环境使用英文。语言切换不会重新下载文件，仓库中的原始日志、作者、文件名及文件内容保持不变。主窗口使用纯英文原生标题 `CompareRevisions`，避免跨系统标题栏编码问题。
 
+## 界面预览
+
+示例仓库中，A 为 r2，B 为 r5。下方列出 12 项差异，可按新增、修改、删除或属性变化筛选。
+
+![简体中文界面，SVN 提交日志与差异文件列表](docs/screenshots/compare-zh.png)
+
+<details>
+<summary>English interface</summary>
+
+![English revision history and comparison results](docs/screenshots/compare-en.png)
+
+</details>
+
 ## 快速开始
 
 1. Windows 双击 `CompareRevisions.exe`。Mac 解压对应芯片的包并打开 `CompareRevisions.app`。Linux 解压后运行 `./CompareRevisions/CompareRevisions`。

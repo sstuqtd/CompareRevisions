@@ -2,6 +2,14 @@
 
 Browse SVN history, compare two committed revisions and export changed files. The top-right menu switches between System, 简体中文 and English. Switching languages keeps your selection and report. SVN messages, paths, authors and file contents retain their original text.
 
+## Interface
+
+In this sample repository, comparing r2 (A) with r5 (B) finds 12 differences. Select a change type to narrow the list or double-click a file to preview it.
+
+![English revision history and comparison results](docs/screenshots/compare-en.png)
+
+[View the Simplified Chinese interface](README.md#界面预览)
+
 ## Run
 
 Each release includes its own .NET 10 runtime. Install a separate Subversion command-line client, preferably version 1.14. If `svn` is outside PATH and the standard TortoiseSVN or Homebrew directories, set `COMPARE_REVISIONS_SVN` to its absolute path.
