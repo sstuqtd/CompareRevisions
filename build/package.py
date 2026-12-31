@@ -116,10 +116,24 @@ def tar_add(t: tarfile.TarFile, name: str, content: bytes, executable: bool = Fa
     t.addfile(entry, io.BytesIO(content))
 
 
+def release_docs() -> dict[str, bytes]:
+    """Keep the packaged README, quick starts and screenshots usable offline."""
+    files = {name: (ROOT / name).read_bytes() for name in
+             ("README.md", "README.en.md", "DEVELOPMENT.md", "LICENSE")}
+    for image in ("compare-zh.png", "compare-en.png"):
+        name = f"docs/screenshots/{image}"
+        files[name] = (ROOT / name).read_bytes()
+    for guide in sorted((ROOT / "docs/i18n").glob("*.md")):
+        # The repository's JSON source files are not part of the installed app.
+        text = guide.read_text("utf-8").replace(
+            "](../../src/", f"](https://github.com/sstuqtd/CompareRevisions/blob/v{VERSION}/src/")
+        files[guide.relative_to(ROOT).as_posix()] = text.encode("utf-8")
+    return files
+
+
 def package(rid: str) -> pathlib.Path:
     directory = PUBLISH / rid
-    intro = (ROOT / "README.md").read_bytes()
-    english = (ROOT / "README.en.md").read_bytes()
+    docs = release_docs()
     notes = notices(rid)
     if rid == "win-x64":
         exe = directory / f"{APP}.exe"
@@ -129,8 +143,8 @@ def package(rid: str) -> pathlib.Path:
         output = DIST / f"{APP}-{rid}.zip"
         with zipfile.ZipFile(output, "w") as z:
             zip_add(z, exe.name, exe.read_bytes(), True)
-            zip_add(z, "README.md", intro)
-            zip_add(z, "README.en.md", english)
+            for name, data in docs.items():
+                zip_add(z, name, data)
             zip_add(z, "THIRD-PARTY-NOTICES.txt", notes)
         (DIST / "THIRD-PARTY-NOTICES.txt").write_bytes(notes)
     elif rid == "linux-x64":
@@ -138,8 +152,8 @@ def package(rid: str) -> pathlib.Path:
         with tarfile.open(output, "w:gz", compresslevel=6) as t:
             tar_add(t, APP, (directory / APP).read_bytes(), True)
             tar_add(t, "app.png", (PROJECT / "Assets" / "app.png").read_bytes())
-            tar_add(t, "README.md", intro)
-            tar_add(t, "README.en.md", english)
+            for name, data in docs.items():
+                tar_add(t, name, data)
             tar_add(t, "THIRD-PARTY-NOTICES.txt", notes)
     else:
         # .NET emits a native Mach-O launcher for each CPU, with its runtime next to it.
@@ -161,8 +175,8 @@ def package(rid: str) -> pathlib.Path:
                 if file.is_file() and file.suffix not in {".pdb", ".xml"}:
                     name = root + "MacOS/" + file.relative_to(directory).as_posix()
                     zip_add(z, name, file.read_bytes(), file.name == APP or file.suffix == ".dylib")
-            zip_add(z, "README.md", intro)
-            zip_add(z, "README.en.md", english)
+            for name, data in docs.items():
+                zip_add(z, name, data)
             zip_add(z, "THIRD-PARTY-NOTICES.txt", notes)
     return output
 
@@ -215,8 +229,10 @@ def main() -> None:
         outputs.append(path)
         if rid == "win-x64":
             outputs.append(DIST / f"{APP}.exe")
-    shutil.copyfile(ROOT / "README.md", DIST / "README.md")
-    shutil.copyfile(ROOT / "README.en.md", DIST / "README.en.md")
+    for name, data in release_docs().items():
+        target = DIST / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
     checksums = "".join(f"{file_hash(path)}  {path.name}\n" for path in sorted(outputs))
     (DIST / "SHA256SUMS.txt").write_text(checksums, encoding="ascii", newline="\n")
 

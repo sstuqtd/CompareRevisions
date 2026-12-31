@@ -2,15 +2,13 @@
 
 [English](../../README.en.md) · [简体中文](../../README.md)
 
-## ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ · v1.0.2
+## ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ · [v1.0.3](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.3)
 
-> ಹೆಚ್ಚುವರಿ ಭಾಷೆಗಳು ಮೂಲ ನಿರ್ಮಾಣದಲ್ಲಿ ಲಭ್ಯವಿವೆ. ಆವೃತ್ತಿ 1.0.2 ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಸರಳೀಕೃತ ಚೈನೀಸ್ ಅನ್ನು ಮಾತ್ರ ಒಳಗೊಂಡಿದೆ.
-
-- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip)
-- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip)
-- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip)
-- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz)
-- [ಚೆಕ್ಸಮ್ಗಳು](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-win-x64.zip)
+- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-arm64.zip)
+- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-x64.zip)
+- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-linux-x64.tar.gz)
+- [ಚೆಕ್ಸಮ್ಗಳು](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/SHA256SUMS.txt)
 
 MacOS ಬಿಲ್ಡ್‌ಗಳು ಸಹಿ ಮಾಡಿಲ್ಲ ಮತ್ತು Mac ನಲ್ಲಿ ಪರೀಕ್ಷಿಸಲಾಗಿಲ್ಲ.
 

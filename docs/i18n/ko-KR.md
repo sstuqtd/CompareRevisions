@@ -2,15 +2,13 @@
 
 [English](../../README.en.md) · [简体中文](../../README.md)
 
-## 다운로드 · v1.0.2
+## 다운로드 · [v1.0.3](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.3)
 
-> 추가 언어는 소스 빌드에서 사용할 수 있습니다. 버전 1.0.2에는 영어와 중국어 간체만 포함되어 있습니다.
-
-- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip)
-- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip)
-- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip)
-- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz)
-- [체크섬](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-win-x64.zip)
+- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-arm64.zip)
+- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-x64.zip)
+- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-linux-x64.tar.gz)
+- [체크섬](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/SHA256SUMS.txt)
 
 macOS 빌드는 서명되지 않았으며 Mac에서 테스트되지 않았습니다.
 

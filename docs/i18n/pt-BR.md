@@ -2,15 +2,13 @@
 
 [English](../../README.en.md) · [简体中文](../../README.md)
 
-## Baixar · v1.0.2
+## Baixar · [v1.0.3](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.3)
 
-> Os idiomas adicionais estão disponíveis na compilação de origem. A versão 1.0.2 inclui apenas inglês e chinês simplificado.
-
-- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip)
-- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip)
-- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip)
-- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz)
-- [Somas de verificação](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-win-x64.zip)
+- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-arm64.zip)
+- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-x64.zip)
+- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-linux-x64.tar.gz)
+- [Somas de verificação](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/SHA256SUMS.txt)
 
 As compilações do macOS não são assinadas e não foram testadas em um Mac.
 

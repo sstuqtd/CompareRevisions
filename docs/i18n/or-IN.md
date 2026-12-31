@@ -2,15 +2,13 @@
 
 [English](../../README.en.md) · [简体中文](../../README.md)
 
-## ଡାଉନଲୋଡ୍ କରନ୍ତୁ | · v1.0.2
+## ଡାଉନଲୋଡ୍ କରନ୍ତୁ · [v1.0.3](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.3)
 
-> ଉତ୍ସ ଭାଷାଗୁଡ଼ିକରେ ଅତିରିକ୍ତ ଭାଷା ଉପଲବ୍ଧ | ସଂସ୍କରଣ 1.0.2 କେବଳ ଇଂରାଜୀ ଏବଂ ସରଳୀକୃତ ଚାଇନିଜ୍ ଅନ୍ତର୍ଭୁକ୍ତ କରେ |
-
-- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip)
-- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip)
-- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip)
-- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz)
-- [ଚେକସମ୍ |](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-win-x64.zip)
+- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-arm64.zip)
+- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-x64.zip)
+- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-linux-x64.tar.gz)
+- [ଚେକସମ୍](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/SHA256SUMS.txt)
 
 ମାକୋସ୍ ବିଲ୍ଡସ୍ ସ୍ uns ାକ୍ଷରିତ ନୁହେଁ ଏବଂ ଏକ ମ୍ୟାକ୍ ରେ ପରୀକ୍ଷଣ କରାଯାଇ ନାହିଁ |
 

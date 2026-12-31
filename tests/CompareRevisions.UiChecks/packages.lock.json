@@ -202,7 +202,7 @@
           "Avalonia.Desktop": "[11.3.24, )",
           "Avalonia.Fonts.Inter": "[11.3.24, )",
           "Avalonia.Themes.Fluent": "[11.3.24, )",
-          "CompareRevisions.Core": "[1.0.2, )",
+          "CompareRevisions.Core": "[1.0.3, )",
           "SkiaSharp": "[2.88.9, )"
         }
       },

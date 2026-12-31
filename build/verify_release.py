@@ -7,10 +7,13 @@ import plistlib
 import stat
 import struct
 import tarfile
+import xml.etree.ElementTree as ET
 import zipfile
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 APP = "CompareRevisions"
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = ET.parse(ROOT / "Directory.Build.props").findtext("./PropertyGroup/Version")
 ARM64, X64 = 0x0100000C, 0x01000007
 
 
@@ -18,6 +21,23 @@ def check(value, label):
     if not value:
         raise ValueError(label)
     print("PASS", label)
+
+
+def validate_docs(read, label):
+    languages = {p.stem for p in (ROOT / "src/CompareRevisions.Core/Locales").glob("*.json")}
+    guides = [f"docs/i18n/{code}.md" for code in sorted(languages - {"zh-CN", "en-US"})]
+    for name in ["README.md", "README.en.md", *guides]:
+        text = read(name).decode("utf-8")
+        for asset in ["CompareRevisions-win-x64.zip", "CompareRevisions-linux-x64.tar.gz",
+                      "CompareRevisions-osx-arm64.zip", "CompareRevisions-osx-x64.zip", "SHA256SUMS.txt"]:
+            if f"/releases/download/v{VERSION}/{asset})" not in text:
+                raise ValueError(f"{label}: missing {asset} link in {name}")
+        if name.startswith("README") and not all(f"]({p})" in text for p in guides):
+            raise ValueError(f"{label}: incomplete language menu in {name}")
+    for name in ["LICENSE", "DEVELOPMENT.md", "docs/screenshots/compare-zh.png", "docs/screenshots/compare-en.png"]:
+        if read(name) != (ROOT / name).read_bytes():
+            raise ValueError(f"{label}: unexpected contents of {name}")
+    print(f"PASS {label} documentation and v{VERSION} links for {len(languages)} locales")
 
 
 def cpu_types(head):
@@ -38,6 +58,8 @@ def validate_zip(name, arch):
               and ".." not in PurePosixPath(n).parts for n in names), name + " paths")
         root = APP + ".app/Contents/"
         plist = plistlib.loads(z.read(root+"Info.plist"))
+        check(plist["CFBundleShortVersionString"] == plist["CFBundleVersion"] == VERSION, name + " version")
+        validate_docs(z.read, name)
         executable = root+"MacOS/"+plist["CFBundleExecutable"]
         check(executable in names and root+"Resources/"+plist["CFBundleIconFile"] in names,
               name + " app metadata and icon")
@@ -67,8 +89,10 @@ def main():
         with (DIST/filename).open("rb") as stream:
             check(hashlib.file_digest(stream,"sha256").hexdigest() == digest,"SHA-256 "+filename)
     with zipfile.ZipFile(DIST/f"{APP}-win-x64.zip") as z:
+        validate_docs(z.read, "Windows")
         check(z.testzip() is None and z.read(APP+".exe") == (DIST/(APP+".exe")).read_bytes(), "Windows ZIP matches EXE")
     with tarfile.open(DIST/f"{APP}-linux-x64.tar.gz") as t:
+        validate_docs(lambda path: t.extractfile(f"{APP}/{path}").read(), "Linux")
         executable = t.getmember(f"{APP}/{APP}")
         check(executable.isfile() and executable.mode & stat.S_IXUSR and t.extractfile(executable).read(4) == b"\x7fELF",
               "Linux ELF launcher and permissions")

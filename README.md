@@ -5,23 +5,27 @@ A cross-platform desktop tool for comparing SVN revisions, featuring binary, CRC
 
 [English guide](README.en.md) · [开发指南](DEVELOPMENT.md)
 
-## 下载 v1.0.2
+## 下载 v1.0.3
 
 选择对应平台的压缩包，解压后运行。请另行安装 SVN 命令行工具，推荐 1.14。
 
 | 平台 | 下载 |
 | --- | --- |
-| Windows x64 | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip) |
-| macOS 14+ · Apple Silicon | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip) |
-| macOS 14+ · Intel | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip) |
-| Linux x64 | [TAR.GZ](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz) |
+| Windows x64 | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-win-x64.zip) |
+| macOS 14+ · Apple Silicon | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-arm64.zip) |
+| macOS 14+ · Intel | [ZIP](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-osx-x64.zip) |
+| Linux x64 | [TAR.GZ](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/CompareRevisions-linux-x64.tar.gz) |
 
-[版本说明](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.2) · [SHA-256 校验值](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+[版本说明](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.3) · [SHA-256 校验值](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.3/SHA256SUMS.txt)
 
 <!-- languages -->
 ## 界面语言与快速入门
 
-以下语言在新版源码中提供，包含机器初译，欢迎校对。v1.0.2 安装包仅含简体中文和英文。选好语言后，进入 **设置 → 打开语言目录**，编辑当前语言的 UTF-8 JSON 文件。保留键名及 {0} 等占位符，点击 **重新加载翻译**。删除该文件后重新加载即可恢复内置翻译。
+Windows、macOS 和 Linux 版均内置 **48 种界面语言**。在右上角选择语言，或选择「跟随系统」。新增翻译包含机器初译，欢迎校对。
+
+要修改翻译，进入 **设置 → 打开语言目录**，编辑当前语言的 UTF-8 JSON 文件。保留键名及 `{0}` 等占位符，保存后点击 **重新加载翻译**。删除本地翻译文件后重新加载即可恢复内置翻译。
+
+[简体中文](#快速开始) · [English](README.en.md#run)
 
 [Русский](docs/i18n/ru-RU.md) · [한국어](docs/i18n/ko-KR.md) · [Français](docs/i18n/fr-FR.md) · [Deutsch](docs/i18n/de-DE.md) · [日本語](docs/i18n/ja-JP.md) · [Español](docs/i18n/es-ES.md) · [Português](docs/i18n/pt-BR.md) · [हिन्दी](docs/i18n/hi-IN.md) · [العربية](docs/i18n/ar-SA.md) · [Indonesia](docs/i18n/id-ID.md) · [বাংলা](docs/i18n/bn-BD.md) · [Tiếng Việt](docs/i18n/vi-VN.md) · [Türkçe](docs/i18n/tr-TR.md) · [Italiano](docs/i18n/it-IT.md) · [Українська](docs/i18n/uk-UA.md) · [Polski](docs/i18n/pl-PL.md) · [فارسی](docs/i18n/fa-IR.md) · [اردو](docs/i18n/ur-PK.md) · [ไทย](docs/i18n/th-TH.md) · [Nederlands](docs/i18n/nl-NL.md) · [ਪੰਜਾਬੀ](docs/i18n/pa-IN.md) · [Kiswahili](docs/i18n/sw-KE.md) · [తెలుగు](docs/i18n/te-IN.md) · [मराठी](docs/i18n/mr-IN.md) · [தமிழ்](docs/i18n/ta-IN.md) · [Filipino](docs/i18n/fil-PH.md) · [ગુજરાતી](docs/i18n/gu-IN.md) · [ಕನ್ನಡ](docs/i18n/kn-IN.md) · [മലയാളം](docs/i18n/ml-IN.md) · [Melayu](docs/i18n/ms-MY.md) · [Română](docs/i18n/ro-RO.md) · [Čeština](docs/i18n/cs-CZ.md) · [Magyar](docs/i18n/hu-HU.md) · [Ελληνικά](docs/i18n/el-GR.md) · [Svenska](docs/i18n/sv-SE.md) · [עברית](docs/i18n/he-IL.md) · [नेपाली](docs/i18n/ne-NP.md) · [Oʻzbek](docs/i18n/uz-UZ.md) · [Azərbaycan](docs/i18n/az-AZ.md) · [Қазақша](docs/i18n/kk-KZ.md) · [አማርኛ](docs/i18n/am-ET.md) · [ଓଡ଼ିଆ](docs/i18n/or-IN.md) · [မြန်မာ](docs/i18n/my-MM.md) · [ខ្មែរ](docs/i18n/km-KH.md) · [සිංහල](docs/i18n/si-LK.md) · [繁體中文](docs/i18n/zh-TW.md)
 <!-- end languages -->
