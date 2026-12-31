@@ -16,6 +16,8 @@
 
 ማህደሩን ያውጡ እና የ Subversion ትዕዛዝ-መስመር ደንበኛን ይጫኑ። የሚሰራ ቅጂ ወይም ማከማቻ ዩአርኤል ይክፈቱ። መዝገቡን ይጫኑ, ሁለት ክለሳዎችን ይምረጡ እና ያወዳድሩ. ወደ ውጭ በሚላክበት ጊዜ የተሰረዙ ፋይሎች ይዘለላሉ።
 
+![የክለሳ ታሪክ · አማርኛ](../screenshots/compare-am-ET.png)
+
 ## ቋንቋ · JSON
 
 **ቅንብሮች → የቋንቋ አቃፊን ክፈት** → `am-ET.json` → **ትርጉሞችን እንደገና ጫን**
@@ -26,4 +28,4 @@
 
 [`am-ET.json`](../../src/CompareRevisions.Core/Locales/am-ET.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![ቅንብሮች · አማርኛ](../screenshots/languages-am-ET.png)

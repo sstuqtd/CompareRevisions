@@ -16,6 +16,8 @@ macOS 빌드는 서명되지 않았으며 Mac에서 테스트되지 않았습니
 
 아카이브를 추출하고 Subversion 명령줄 클라이언트를 설치합니다. 작업 복사본 또는 저장소 URL을 엽니다. 로그를 로드하고 두 개정판을 선택한 후 비교하십시오. 내보내기 중에는 삭제된 파일을 건너뜁니다.
 
+![변경 이력 · 한국어](../screenshots/compare-ko-KR.png)
+
 ## 언어 · JSON
 
 **설정 → 언어 폴더 열기** → `ko-KR.json` → **번역 다시 로드**
@@ -26,4 +28,4 @@ macOS 빌드는 서명되지 않았으며 Mac에서 테스트되지 않았습니
 
 [`ko-KR.json`](../../src/CompareRevisions.Core/Locales/ko-KR.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![설정 · 한국어](../screenshots/languages-ko-KR.png)

@@ -52,11 +52,14 @@ Windows 原始工作区可通过 `.\build.ps1 -Action Build` 使用本地便携 
 ```sh
 dotnet run --project tests/CompareRevisions.Checks -c Release
 dotnet run --project tests/CompareRevisions.UiChecks -c Release -- artifacts/ui
+dotnet run --project tests/CompareRevisions.UiChecks -c Release -- artifacts/screenshots --screenshots
 python build/package.py
 python build/verify_release.py
 ```
 
 测试需要可用的 `svn` 和 `svnadmin`，只在自己的临时 `file://` 仓库写入合成数据。UI 测试使用独立的临时设置目录。Linux 验证环境需要 X11 或 XWayland 和相应的多语言字体。发行程序本身不调用 svnadmin，也不向 SVN 提交。
+
+使用 `--screenshots` 时，测试用同一个临时仓库的比较结果渲染各语言的主窗口和设置窗口。示例提交说明来自 `tests/CompareRevisions.UiChecks/ScreenshotMessages.json`，仅在截图测试中替换显示，正式程序不翻译 SVN 记录。新增内置语言时请补充 5 条示例说明。检查字体、标题、路径和语言对应关系后，将生成的 `compare-*.png` 和 `languages-*.png` 放进 `docs/screenshots`。除中英文首页使用 `zh` 和 `en` 外，其余图片名使用完整的语言代码。
 
 窗口测试覆盖单选、右键分别设置 A 和 B、对端输入框为空或带前导零、菜单取消、多选和双击。图片测试在临时 SVN 仓库追加 r6、r7，校验修改、新增、删除和损坏图片的展示。测试会读取解码后的像素，检查双栏缩放与拖动、切换视图、导出原始字节和删除项过滤。
 

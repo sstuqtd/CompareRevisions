@@ -16,6 +16,8 @@ MacOS tuzilmalari imzolanmagan va Macda sinovdan o'tkazilmagan.
 
 Arxivni chiqarib oling va Subversion buyruq qatori mijozini o'rnating. Ishlaydigan nusxa yoki ombor URL manzilini oching. Jurnalni yuklang, ikkita tahrirni tanlang va ularni solishtiring. Eksport paytida o'chirilgan fayllar o'tkazib yuboriladi.
 
+![Qayta ko'rib chiqish tarixi · Oʻzbek](../screenshots/compare-uz-UZ.png)
+
 ## Til · JSON
 
 **Sozlamalar → Til jildini oching** → `uz-UZ.json` → **Tarjimalarni qayta yuklash**
@@ -26,4 +28,4 @@ Yangi til qoʻshish uchun [`da-DK.json`](../examples/da-DK.json) faylini shu jil
 
 [`uz-UZ.json`](../../src/CompareRevisions.Core/Locales/uz-UZ.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Sozlamalar · Oʻzbek](../screenshots/languages-uz-UZ.png)

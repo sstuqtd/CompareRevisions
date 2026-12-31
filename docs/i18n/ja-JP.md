@@ -16,6 +16,8 @@ macOS ビルドは署名されておらず、Mac ではテストされていま�
 
 アーカイブを抽出し、Subversion コマンドライン クライアントをインストールします。作業コピーまたはリポジトリ URL を開きます。ログをロードし、2 つのリビジョンを選択して比較します。削除されたファイルはエクスポート中にスキップされます。
 
+![変更履歴 · 日本語](../screenshots/compare-ja-JP.png)
+
 ## 言語 · JSON
 
 **設定 → 言語フォルダーを開く** → `ja-JP.json` → **翻訳をリロードする**
@@ -26,4 +28,4 @@ macOS ビルドは署名されておらず、Mac ではテストされていま�
 
 [`ja-JP.json`](../../src/CompareRevisions.Core/Locales/ja-JP.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![設定 · 日本語](../screenshots/languages-ja-JP.png)

@@ -16,6 +16,8 @@ As compilações do macOS não são assinadas e não foram testadas em um Mac.
 
 Extraia o arquivo e instale o cliente de linha de comando do Subversion. Abra uma cópia de trabalho ou URL de repositório. Carregue o log, selecione duas revisões e compare-as. Os arquivos excluídos são ignorados durante a exportação.
 
+![Histórico de revisões · Português](../screenshots/compare-pt-BR.png)
+
 ## Idioma · JSON
 
 **Configurações → Abra a pasta de idiomas** → `pt-BR.json` → **Recarregar traduções**
@@ -26,4 +28,4 @@ Para adicionar um idioma, copie [`da-DK.json`](../examples/da-DK.json) para esta
 
 [`pt-BR.json`](../../src/CompareRevisions.Core/Locales/pt-BR.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Configurações · Português](../screenshots/languages-pt-BR.png)

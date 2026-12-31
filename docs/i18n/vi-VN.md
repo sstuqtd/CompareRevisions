@@ -16,6 +16,8 @@ Các bản dựng macOS chưa được ký và chưa được thử nghiệm tr�
 
 Giải nén kho lưu trữ và cài đặt ứng dụng khách dòng lệnh Subversion. Mở một bản sao làm việc hoặc URL kho lưu trữ. Tải nhật ký, chọn hai bản sửa đổi và so sánh chúng. Các tập tin đã xóa sẽ bị bỏ qua trong quá trình xuất.
 
+![Lịch sử sửa đổi · Tiếng Việt](../screenshots/compare-vi-VN.png)
+
 ## Ngôn ngữ · JSON
 
 **Cài đặt → Mở thư mục ngôn ngữ** → `vi-VN.json` → **Tải lại bản dịch**
@@ -26,4 +28,4 @@ Giải nén kho lưu trữ và cài đặt ứng dụng khách dòng lệnh Subv
 
 [`vi-VN.json`](../../src/CompareRevisions.Core/Locales/vi-VN.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Cài đặt · Tiếng Việt](../screenshots/languages-vi-VN.png)

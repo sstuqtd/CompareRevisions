@@ -16,6 +16,8 @@
 
 แยกไฟล์เก็บถาวรและติดตั้งไคลเอนต์บรรทัดคำสั่ง Subversion เปิดสำเนาที่ใช้งานได้หรือ URL ของที่เก็บ โหลดบันทึก เลือกการแก้ไขสองรายการแล้วเปรียบเทียบ ไฟล์ที่ถูกลบจะถูกข้ามระหว่างการส่งออก
 
+![ประวัติการแก้ไข · ไทย](../screenshots/compare-th-TH.png)
+
 ## ภาษา · JSON
 
 **การตั้งค่า → เปิดโฟลเดอร์ภาษา** → `th-TH.json` → **โหลดคำแปลซ้ำ**
@@ -26,4 +28,4 @@
 
 [`th-TH.json`](../../src/CompareRevisions.Core/Locales/th-TH.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![การตั้งค่า · ไทย](../screenshots/languages-th-TH.png)

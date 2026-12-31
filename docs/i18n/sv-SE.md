@@ -16,6 +16,8 @@ MacOS-versionerna är osignerade och har inte testats på en Mac.
 
 Extrahera arkivet och installera Subversions kommandoradsklient. Öppna en arbetskopia eller arkiv-URL. Ladda loggen, välj två versioner och jämför dem. Raderade filer hoppas över under exporten.
 
+![Revisionshistorik · Svenska](../screenshots/compare-sv-SE.png)
+
 ## Språk · JSON
 
 **Inställningar → Öppna språkmappen** → `sv-SE.json` → **Ladda om översättningar**
@@ -26,4 +28,4 @@ Lägg till ett språk genom att kopiera [`da-DK.json`](../examples/da-DK.json) t
 
 [`sv-SE.json`](../../src/CompareRevisions.Core/Locales/sv-SE.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Inställningar · Svenska](../screenshots/languages-sv-SE.png)

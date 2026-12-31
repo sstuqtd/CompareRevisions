@@ -16,6 +16,8 @@
 
 آرشیو را استخراج کرده و سرویس گیرنده خط فرمان Subversion را نصب کنید. یک کپی کاری یا URL مخزن را باز کنید. گزارش را بارگیری کنید، دو نسخه را انتخاب کنید و آنها را با هم مقایسه کنید. فایل های حذف شده در حین صادرات حذف می شوند.
 
+![تاریخچه تجدید نظر · فارسی](../screenshots/compare-fa-IR.png)
+
 ## زبان · JSON
 
 **تنظیمات → پوشه زبان را باز کنید** → `fa-IR.json` → **بارگیری مجدد ترجمه ها**
@@ -26,4 +28,4 @@
 
 [`fa-IR.json`](../../src/CompareRevisions.Core/Locales/fa-IR.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![تنظیمات · فارسی](../screenshots/languages-fa-IR.png)

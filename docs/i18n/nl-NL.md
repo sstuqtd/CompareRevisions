@@ -16,6 +16,8 @@ De macOS-builds zijn niet ondertekend en niet getest op een Mac.
 
 Pak het archief uit en installeer de Subversion-opdrachtregelclient. Open een werkkopie of repository-URL. Laad het logboek, selecteer twee revisies en vergelijk ze. Verwijderde bestanden worden tijdens het exporteren overgeslagen.
 
+![Revisiegeschiedenis · Nederlands](../screenshots/compare-nl-NL.png)
+
 ## Taal · JSON
 
 **Instellingen → Taalmap openen** → `nl-NL.json` → **Vertalingen opnieuw laden**
@@ -26,4 +28,4 @@ Kopieer [`da-DK.json`](../examples/da-DK.json) naar deze map om een taal toe te 
 
 [`nl-NL.json`](../../src/CompareRevisions.Core/Locales/nl-NL.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Instellingen · Nederlands](../screenshots/languages-nl-NL.png)

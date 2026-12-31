@@ -16,6 +16,8 @@ Kompilacje systemu macOS są niepodpisane i nie zostały przetestowane na komput
 
 Wyodrębnij archiwum i zainstaluj klienta wiersza poleceń Subversion. Otwórz kopię roboczą lub adres URL repozytorium. Załaduj log, wybierz dwie wersje i porównaj je. Usunięte pliki są pomijane podczas eksportu.
 
+![Historia wersji · Polski](../screenshots/compare-pl-PL.png)
+
 ## Język · JSON
 
 **Ustawienia → Otwórz folder językowy** → `pl-PL.json` → **Załaduj ponownie tłumaczenia**
@@ -26,4 +28,4 @@ Aby dodać język, skopiuj [`da-DK.json`](../examples/da-DK.json) do tego folder
 
 [`pl-PL.json`](../../src/CompareRevisions.Core/Locales/pl-PL.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Ustawienia · Polski](../screenshots/languages-pl-PL.png)

@@ -16,6 +16,8 @@ Uundaji wa macOS haujasainiwa na haujajaribiwa kwenye Mac.
 
 Toa kumbukumbu na usakinishe mteja wa safu ya amri ya Ubadilishaji. Fungua nakala inayofanya kazi au URL ya hazina. Pakia logi, chagua marekebisho mawili na ulinganishe. Faili zilizofutwa kurukwa wakati wa kuhamisha.
 
+![Historia ya marekebisho · Kiswahili](../screenshots/compare-sw-KE.png)
+
 ## Lugha · JSON
 
 **Mipangilio → Fungua folda ya lugha** → `sw-KE.json` → **Pakia upya tafsiri**
@@ -26,4 +28,4 @@ Ili kuongeza lugha, nakili [`da-DK.json`](../examples/da-DK.json) kwenye folda h
 
 [`sw-KE.json`](../../src/CompareRevisions.Core/Locales/sw-KE.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Mipangilio · Kiswahili](../screenshots/languages-sw-KE.png)

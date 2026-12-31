@@ -16,6 +16,8 @@ Ang mga macOS build ay hindi nalagdaan at hindi pa nasubok sa isang Mac.
 
 I-extract ang archive at i-install ang Subversion command-line client. Magbukas ng gumaganang kopya o URL ng repositoryo. I-load ang log, pumili ng dalawang rebisyon at ihambing ang mga ito. Nilaktawan ang mga tinanggal na file sa panahon ng pag-export.
 
+![Kasaysayan ng rebisyon · Filipino](../screenshots/compare-fil-PH.png)
+
 ## Wika · JSON
 
 **Mga setting → Buksan ang folder ng wika** → `fil-PH.json` → **I-reload ang mga pagsasalin**
@@ -26,4 +28,4 @@ Upang magdagdag ng wika, kopyahin ang [`da-DK.json`](../examples/da-DK.json) sa 
 
 [`fil-PH.json`](../../src/CompareRevisions.Core/Locales/fil-PH.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Mga setting · Filipino](../screenshots/languages-fil-PH.png)

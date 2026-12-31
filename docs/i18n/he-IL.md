@@ -16,6 +16,8 @@
 
 חלץ את הארכיון והתקן את לקוח שורת הפקודה של Subversion. פתח עותק עבודה או כתובת אתר של מאגר. טען את היומן, בחר שתי גרסאות והשווה ביניהן. קבצים שנמחקו מדלגים במהלך הייצוא.
 
+![היסטוריית גרסאות · עברית](../screenshots/compare-he-IL.png)
+
 ## שפה · JSON
 
 **הגדרות → פתח את תיקיית השפה** → `he-IL.json` → **טען מחדש תרגומים**
@@ -26,4 +28,4 @@
 
 [`he-IL.json`](../../src/CompareRevisions.Core/Locales/he-IL.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![הגדרות · עברית](../screenshots/languages-he-IL.png)

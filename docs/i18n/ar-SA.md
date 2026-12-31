@@ -16,6 +16,8 @@
 
 قم باستخراج الأرشيف وتثبيت عميل سطر أوامر Subversion. افتح نسخة عمل أو عنوان URL للمستودع. قم بتحميل السجل، وحدد مراجعتين وقارنهما. يتم تخطي الملفات المحذوفة أثناء التصدير.
 
+![تاريخ المراجعة · العربية](../screenshots/compare-ar-SA.png)
+
 ## اللغة · JSON
 
 **الإعدادات → فتح مجلد اللغة** → `ar-SA.json` → **إعادة تحميل الترجمات**
@@ -26,4 +28,4 @@
 
 [`ar-SA.json`](../../src/CompareRevisions.Core/Locales/ar-SA.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![الإعدادات · العربية](../screenshots/languages-ar-SA.png)

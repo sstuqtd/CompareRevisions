@@ -44,12 +44,7 @@ Windows、macOS 和 Linux 版均内置 **48 种界面语言**。在右上角选�
 
 ![简体中文界面，SVN 提交日志与差异文件列表](docs/screenshots/compare-zh.png)
 
-<details>
-<summary>English interface</summary>
-
-![English revision history and comparison results](docs/screenshots/compare-en.png)
-
-</details>
+[English interface](README.en.md#interface) · [繁體中文介面](docs/i18n/zh-TW.md)
 
 ## 快速开始
 

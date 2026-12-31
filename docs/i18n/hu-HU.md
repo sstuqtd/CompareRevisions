@@ -16,6 +16,8 @@ A macOS buildek aláíratlanok, és nem tesztelték őket Mac-en.
 
 Bontsa ki az archívumot, és telepítse a Subversion parancssori klienst. Nyisson meg egy működő másolatot vagy tárhely URL-címét. Töltse be a naplót, válasszon ki két változatot, és hasonlítsa össze őket. A törölt fájlok kimaradnak az exportálás során.
 
+![Revíziótörténet · Magyar](../screenshots/compare-hu-HU.png)
+
 ## Nyelv · JSON
 
 **Beállítások elemre → Nyissa meg a nyelvi mappát** → `hu-HU.json` → **Fordítások újratöltése**
@@ -26,4 +28,4 @@ A fordítások szerkesztéséhez nyissa meg a nyelvi mappát a Beállításokban
 
 [`hu-HU.json`](../../src/CompareRevisions.Core/Locales/hu-HU.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Beállítások elemre · Magyar](../screenshots/languages-hu-HU.png)

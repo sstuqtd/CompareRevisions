@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path, PurePosixPath
 import hashlib
 import plistlib
+import re
 import stat
 import struct
 import tarfile
@@ -26,6 +27,7 @@ def check(value, label):
 def validate_docs(read, label):
     languages = {p.stem for p in (ROOT / "src/CompareRevisions.Core/Locales").glob("*.json")}
     guides = [f"docs/i18n/{code}.md" for code in sorted(languages - {"zh-CN", "en-US"})]
+    screenshots = set()
     for name in ["README.md", "README.en.md", *guides]:
         text = read(name).decode("utf-8")
         for asset in ["CompareRevisions-win-x64.zip", "CompareRevisions-linux-x64.tar.gz",
@@ -37,9 +39,20 @@ def validate_docs(read, label):
         sample = "docs/examples/da-DK.json" if name.startswith("README") else "../examples/da-DK.json"
         if f"]({sample})" not in text or f"/releases/tag/v{VERSION})" not in text:
             raise ValueError(f"{label}: missing language example or release notes in {name}")
-    for name in ["LICENSE", "DEVELOPMENT.md", "docs/examples/da-DK.json",
-                 "docs/screenshots/languages-zh.png", "docs/screenshots/languages-en.png",
-                 "docs/screenshots/compare-zh.png", "docs/screenshots/compare-en.png"]:
+        suffix = {"README.md": "zh", "README.en.md": "en"}.get(name, Path(name).stem)
+        base = "docs/screenshots" if name.startswith("README") else "../screenshots"
+        images = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+        expected = [f"{base}/{view}-{suffix}.png" for view in ("compare", "languages")]
+        if sorted(images) != expected:
+            raise ValueError(f"{label}: wrong screenshot language in {name}")
+        for image in images:
+            path = "docs/screenshots/" + PurePosixPath(image).name
+            data = read(path)
+            digest = hashlib.sha256(data).digest()
+            if data != (ROOT / path).read_bytes() or digest in screenshots or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError(f"{label}: missing, duplicate or stale screenshot {path}")
+            screenshots.add(digest)
+    for name in ["LICENSE", "DEVELOPMENT.md", "docs/examples/da-DK.json"]:
         if read(name) != (ROOT / name).read_bytes():
             raise ValueError(f"{label}: unexpected contents of {name}")
     print(f"PASS {label} documentation and v{VERSION} links for {len(languages)} locales")
@@ -97,10 +110,13 @@ def main():
         validate_docs(z.read, "Windows")
         check(z.testzip() is None and z.read(APP+".exe") == (DIST/(APP+".exe")).read_bytes(), "Windows ZIP matches EXE")
     with tarfile.open(DIST/f"{APP}-linux-x64.tar.gz") as t:
-        validate_docs(lambda path: t.extractfile(f"{APP}/{path}").read(), "Linux")
         executable = t.getmember(f"{APP}/{APP}")
         check(executable.isfile() and executable.mode & stat.S_IXUSR and t.extractfile(executable).read(4) == b"\x7fELF",
               "Linux ELF launcher and permissions")
+        # Read in archive order to avoid decompressing the executable once per locale.
+        docs = {m.name.removeprefix(APP + "/"): t.extractfile(m).read()
+                for m in t if m.isfile() and m.name != executable.name}
+        validate_docs(docs.__getitem__, "Linux")
     validate_zip(f"{APP}-osx-arm64.zip",ARM64)
     validate_zip(f"{APP}-osx-x64.zip",X64)
 

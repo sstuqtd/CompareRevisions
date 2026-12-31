@@ -16,6 +16,8 @@ MacOS ගොඩනැගීම් අත්සන් කර නොමැති �
 
 සංරක්ෂිතය උපුටාගෙන Subversion command-line client ස්ථාපනය කරන්න. වැඩ කරන පිටපතක් හෝ ගබඩා URL එකක් විවෘත කරන්න. ලොගය පූරණය කරන්න, සංශෝධන දෙකක් තෝරා ඒවා සංසන්දනය කරන්න. නිර්යාත කිරීමේදී මකා දැමූ ගොනු මඟ හරිනු ලැබේ.
 
+![සංශෝධන ඉතිහාසය · සිංහල](../screenshots/compare-si-LK.png)
+
 ## භාෂාව · JSON
 
 **සැකසීම් → භාෂා ෆෝල්ඩරය විවෘත කරන්න** → `si-LK.json` → **පරිවර්තන නැවත පූරණය කරන්න**
@@ -26,4 +28,4 @@ MacOS ගොඩනැගීම් අත්සන් කර නොමැති �
 
 [`si-LK.json`](../../src/CompareRevisions.Core/Locales/si-LK.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![සැකසීම් · සිංහල](../screenshots/languages-si-LK.png)

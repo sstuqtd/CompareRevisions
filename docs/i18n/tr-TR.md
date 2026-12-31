@@ -16,6 +16,8 @@ MacOS sürümleri imzasızdır ve Mac'te test edilmemiştir.
 
 Arşivi çıkarın ve Subversion komut satırı istemcisini yükleyin. Çalışan bir kopya veya depo URL'si açın. Günlüğü yükleyin, iki revizyon seçin ve bunları karşılaştırın. Dışa aktarma sırasında silinen dosyalar atlanır.
 
+![Revizyon geçmişi · Türkçe](../screenshots/compare-tr-TR.png)
+
 ## Dil · JSON
 
 **Ayarlar → Dil klasörünü aç** → `tr-TR.json` → **Çevirileri yeniden yükle**
@@ -26,4 +28,4 @@ Yeni bir dil eklemek için [`da-DK.json`](../examples/da-DK.json) dosyasını bu
 
 [`tr-TR.json`](../../src/CompareRevisions.Core/Locales/tr-TR.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Ayarlar · Türkçe](../screenshots/languages-tr-TR.png)

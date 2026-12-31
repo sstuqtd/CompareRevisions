@@ -16,6 +16,8 @@ Binaan macOS tidak ditandatangani dan belum diuji pada Mac.
 
 Ekstrak arkib dan pasang klien baris arahan Subversion. Buka salinan berfungsi atau URL repositori. Muatkan log, pilih dua semakan dan bandingkannya. Fail yang dipadamkan dilangkau semasa eksport.
 
+![Sejarah semakan · Melayu](../screenshots/compare-ms-MY.png)
+
 ## Bahasa · JSON
 
 **tetapan → Buka folder bahasa** → `ms-MY.json` → **Muat semula terjemahan**
@@ -26,4 +28,4 @@ Untuk menambah bahasa, salin [`da-DK.json`](../examples/da-DK.json) ke dalam fol
 
 [`ms-MY.json`](../../src/CompareRevisions.Core/Locales/ms-MY.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![tetapan · Melayu](../screenshots/languages-ms-MY.png)

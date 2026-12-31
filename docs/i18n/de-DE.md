@@ -16,6 +16,8 @@ Die macOS-Builds sind nicht signiert und wurden nicht auf einem Mac getestet.
 
 Extrahieren Sie das Archiv und installieren Sie den Subversion-Befehlszeilen-Client. Öffnen Sie eine Arbeitskopie oder eine Repository-URL. Laden Sie das Protokoll, wählen Sie zwei Revisionen aus und vergleichen Sie sie. Gelöschte Dateien werden beim Export übersprungen.
 
+![Verlauf · Deutsch](../screenshots/compare-de-DE.png)
+
 ## Sprache · JSON
 
 **Einstellungen → Sprachordner öffnen** → `de-DE.json` → **Übersetzungen neu laden**
@@ -26,4 +28,4 @@ Um eine Sprache hinzuzufügen, kopiere [`da-DK.json`](../examples/da-DK.json) in
 
 [`de-DE.json`](../../src/CompareRevisions.Core/Locales/de-DE.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Einstellungen · Deutsch](../screenshots/languages-de-DE.png)

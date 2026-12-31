@@ -16,6 +16,8 @@
 
 Распакуйте архив и установите клиент командной строки Subversion. Откройте рабочую копию или URL-адрес репозитория. Загрузите журнал, выберите две ревизии и сравните их. Удаленные файлы пропускаются при экспорте.
 
+![История · Русский](../screenshots/compare-ru-RU.png)
+
 ## Язык · JSON
 
 **Настройки → Открыть языковую папку** → `ru-RU.json` → **Обновить переводы**
@@ -26,4 +28,4 @@
 
 [`ru-RU.json`](../../src/CompareRevisions.Core/Locales/ru-RU.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Настройки · Русский](../screenshots/languages-ru-RU.png)

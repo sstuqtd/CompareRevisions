@@ -16,6 +16,8 @@ Compilările macOS sunt nesemnate și nu au fost testate pe un Mac.
 
 Extrageți arhiva și instalați clientul de linie de comandă Subversion. Deschideți o copie de lucru sau o adresă URL a depozitului. Încărcați jurnalul, selectați două versiuni și comparați-le. Fișierele șterse sunt omise în timpul exportului.
 
+![Istoricul reviziilor · Română](../screenshots/compare-ro-RO.png)
+
 ## Limba · JSON
 
 **Setări → Deschideți folderul de limbă** → `ro-RO.json` → **Reîncărcați traducerile**
@@ -26,4 +28,4 @@ Pentru a adăuga o limbă, copiază [`da-DK.json`](../examples/da-DK.json) în a
 
 [`ro-RO.json`](../../src/CompareRevisions.Core/Locales/ro-RO.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Setări · Română](../screenshots/languages-ro-RO.png)

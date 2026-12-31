@@ -16,6 +16,8 @@ Le build di macOS non sono firmate e non sono state testate su un Mac.
 
 Estrai l'archivio e installa il client della riga di comando Subversion. Apri una copia funzionante o l'URL del repository. Carica il log, seleziona due revisioni e confrontale. I file eliminati vengono saltati durante l'esportazione.
 
+![Cronologia delle revisioni · Italiano](../screenshots/compare-it-IT.png)
+
 ## Lingua · JSON
 
 **Impostazioni → Apri la cartella della lingua** → `it-IT.json` → **Ricarica le traduzioni**
@@ -26,4 +28,4 @@ Per aggiungere una lingua, copia [`da-DK.json`](../examples/da-DK.json) in quest
 
 [`it-IT.json`](../../src/CompareRevisions.Core/Locales/it-IT.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Impostazioni · Italiano](../screenshots/languages-it-IT.png)

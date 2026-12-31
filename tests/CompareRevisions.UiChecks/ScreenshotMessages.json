@@ -1,0 +1,338 @@
+{
+  "zh-TW": [
+    "建立專案與初始設定",
+    "補充本機開發說明",
+    "修正重複領取獎勵的問題",
+    "移除舊版設定",
+    "更新首頁圖示與活動素材"
+  ],
+  "zh-CN": [
+    "初始化项目和配置",
+    "补充本地开发说明",
+    "修复奖励重复领取问题",
+    "移除旧版配置",
+    "更新首页图标和活动素材"
+  ],
+  "en-US": [
+    "Set up the project",
+    "Document the local build",
+    "Prevent duplicate rewards",
+    "Remove obsolete settings",
+    "Update home screen icons and event artwork"
+  ],
+  "ja-JP": [
+    "プロジェクトの初期設定",
+    "ローカル環境の構築手順を追加",
+    "報酬の二重受け取りを修正",
+    "古い設定を削除",
+    "ホーム画面のアイコンとイベント画像を更新"
+  ],
+  "ko-KR": [
+    "프로젝트 초기 설정",
+    "로컬 빌드 안내 추가",
+    "보상 중복 수령 문제 수정",
+    "이전 설정 삭제",
+    "홈 화면 아이콘과 이벤트 이미지 업데이트"
+  ],
+  "de-DE": [
+    "Projekt einrichten",
+    "Lokale Build-Anleitung ergänzen",
+    "Doppelte Belohnungen verhindern",
+    "Veraltete Einstellungen entfernen",
+    "Symbole auf der Startseite und Aktionsbilder aktualisieren"
+  ],
+  "fr-FR": [
+    "Initialiser le projet",
+    "Documenter la compilation locale",
+    "Éviter les récompenses en double",
+    "Supprimer les anciens réglages",
+    "Mettre à jour les icônes et les illustrations"
+  ],
+  "es-ES": [
+    "Configurar el proyecto",
+    "Documentar la compilación local",
+    "Evitar recompensas duplicadas",
+    "Eliminar los ajustes antiguos",
+    "Actualizar los iconos y las imágenes del evento"
+  ],
+  "ru-RU": [
+    "Начальная настройка проекта",
+    "Добавлена инструкция по локальной сборке",
+    "Исправлена повторная выдача наград",
+    "Удалены устаревшие настройки",
+    "Обновлены значки и изображения события"
+  ],
+  "it-IT": [
+    "Configurazione iniziale del progetto",
+    "Aggiunta la guida alla compilazione locale",
+    "Corretto il problema delle ricompense duplicate",
+    "Rimosse le impostazioni obsolete",
+    "Aggiornate le icone e le immagini dell’evento"
+  ],
+  "pt-BR": [
+    "Configurar o projeto",
+    "Documentar a compilação local",
+    "Evitar recompensas duplicadas",
+    "Remover configurações antigas",
+    "Atualizar ícones e imagens do evento"
+  ],
+  "nl-NL": [
+    "Project instellen",
+    "Lokale bouwinstructies toevoegen",
+    "Dubbele beloningen voorkomen",
+    "Verouderde instellingen verwijderen",
+    "Pictogrammen en afbeeldingen bijwerken"
+  ],
+  "pl-PL": [
+    "Konfiguracja projektu",
+    "Dodanie instrukcji kompilacji lokalnej",
+    "Naprawa podwójnego przyznawania nagród",
+    "Usunięcie starych ustawień",
+    "Aktualizacja ikon i grafik wydarzenia"
+  ],
+  "uk-UA": [
+    "Початкове налаштування проєкту",
+    "Додано інструкцію з локальної збірки",
+    "Усунено повторне нарахування нагород",
+    "Видалено застарілі налаштування",
+    "Оновлено значки та зображення події"
+  ],
+  "ar-SA": [
+    "إعداد المشروع",
+    "إضافة تعليمات البناء المحلي",
+    "منع تكرار المكافآت",
+    "إزالة الإعدادات القديمة",
+    "تحديث الأيقونات وصور الفعالية"
+  ],
+  "hi-IN": [
+    "प्रोजेक्ट तैयार किया",
+    "स्थानीय बिल्ड के निर्देश जोड़े",
+    "दोबारा इनाम मिलने की समस्या ठीक की",
+    "पुरानी सेटिंग हटाई",
+    "आइकन और इवेंट के चित्र अपडेट किए"
+  ],
+  "bn-BD": [
+    "প্রকল্পের প্রাথমিক সেটআপ",
+    "স্থানীয় বিল্ডের নির্দেশনা যোগ করা হয়েছে",
+    "একই পুরস্কার দুবার পাওয়ার সমস্যা ঠিক করা হয়েছে",
+    "পুরোনো সেটিংস সরানো হয়েছে",
+    "আইকন ও ইভেন্টের ছবি হালনাগাদ করা হয়েছে"
+  ],
+  "fa-IR": [
+    "راه‌اندازی پروژه",
+    "افزودن راهنمای ساخت محلی",
+    "جلوگیری از دریافت پاداش تکراری",
+    "حذف تنظیمات قدیمی",
+    "به‌روزرسانی نمادها و تصاویر رویداد"
+  ],
+  "ur-PK": [
+    "پروجیکٹ کی ابتدائی ترتیب",
+    "مقامی بلڈ کی ہدایات شامل کیں",
+    "دوبارہ انعام ملنے کا مسئلہ حل کیا",
+    "پرانی ترتیبات ہٹائیں",
+    "آئیکن اور تقریب کی تصاویر اپ ڈیٹ کیں"
+  ],
+  "he-IL": [
+    "הגדרת הפרויקט",
+    "הוספת הוראות בנייה מקומית",
+    "מניעת קבלת פרס כפול",
+    "הסרת הגדרות ישנות",
+    "עדכון סמלים ותמונות לאירוע"
+  ],
+  "tr-TR": [
+    "Projeyi yapılandır",
+    "Yerel derleme adımlarını ekle",
+    "Yinelenen ödülleri önle",
+    "Eski ayarları kaldır",
+    "Simgeleri ve etkinlik görsellerini güncelle"
+  ],
+  "vi-VN": [
+    "Khởi tạo dự án",
+    "Thêm hướng dẫn biên dịch cục bộ",
+    "Sửa lỗi nhận thưởng hai lần",
+    "Xóa cài đặt cũ",
+    "Cập nhật biểu tượng và hình ảnh sự kiện"
+  ],
+  "id-ID": [
+    "Menyiapkan proyek",
+    "Menambahkan panduan kompilasi lokal",
+    "Mencegah hadiah ganda",
+    "Menghapus pengaturan lama",
+    "Memperbarui ikon dan gambar acara"
+  ],
+  "ms-MY": [
+    "Sediakan projek",
+    "Tambah panduan binaan tempatan",
+    "Cegah ganjaran berganda",
+    "Buang tetapan lama",
+    "Kemas kini ikon dan gambar acara"
+  ],
+  "fil-PH": [
+    "Ihanda ang proyekto",
+    "Magdagdag ng gabay sa lokal na pagbuo",
+    "Ayusin ang dobleng gantimpala",
+    "Alisin ang mga lumang setting",
+    "I-update ang mga icon at larawan ng kaganapan"
+  ],
+  "th-TH": [
+    "ตั้งค่าโครงการ",
+    "เพิ่มคำแนะนำการสร้างในเครื่อง",
+    "แก้ไขปัญหาการรับรางวัลซ้ำ",
+    "ลบการตั้งค่าเก่า",
+    "อัปเดตไอคอนและรูปภาพกิจกรรม"
+  ],
+  "cs-CZ": [
+    "Nastavení projektu",
+    "Přidání návodu k místnímu sestavení",
+    "Oprava dvojího přidělení odměn",
+    "Odstranění starých nastavení",
+    "Aktualizace ikon a obrázků události"
+  ],
+  "el-GR": [
+    "Αρχική ρύθμιση έργου",
+    "Προσθήκη οδηγιών τοπικής μεταγλώττισης",
+    "Διόρθωση διπλών ανταμοιβών",
+    "Κατάργηση παλιών ρυθμίσεων",
+    "Ενημέρωση εικονιδίων και εικόνων εκδήλωσης"
+  ],
+  "ro-RO": [
+    "Configurarea proiectului",
+    "Adăugarea instrucțiunilor pentru compilarea locală",
+    "Evitarea recompenselor duplicate",
+    "Eliminarea setărilor vechi",
+    "Actualizarea pictogramelor și a imaginilor"
+  ],
+  "hu-HU": [
+    "A projekt beállítása",
+    "Helyi fordítási útmutató hozzáadása",
+    "Ismételt jutalmak javítása",
+    "Régi beállítások eltávolítása",
+    "Ikonok és eseményképek frissítése"
+  ],
+  "sv-SE": [
+    "Konfigurera projektet",
+    "Lägg till lokala bygginstruktioner",
+    "Förhindra dubbla belöningar",
+    "Ta bort gamla inställningar",
+    "Uppdatera ikoner och evenemangsbilder"
+  ],
+  "sw-KE": [
+    "Sanidi mradi",
+    "Ongeza mwongozo wa ujenzi wa ndani",
+    "Zuia zawadi kurudiwa",
+    "Ondoa mipangilio ya zamani",
+    "Sasisha aikoni na picha za tukio"
+  ],
+  "az-AZ": [
+    "Layihənin ilkin qurulması",
+    "Yerli qurma təlimatları əlavə edildi",
+    "Təkrar mükafat problemi düzəldildi",
+    "Köhnə parametrlər silindi",
+    "Nişanlar və tədbir şəkilləri yeniləndi"
+  ],
+  "uz-UZ": [
+    "Loyihani sozlash",
+    "Mahalliy yigʻish qoʻllanmasini qoʻshish",
+    "Takroriy mukofotlarni tuzatish",
+    "Eski sozlamalarni olib tashlash",
+    "Belgilar va tadbir rasmlarini yangilash"
+  ],
+  "kk-KZ": [
+    "Жобаны баптау",
+    "Жергілікті құрастыру нұсқаулығын қосу",
+    "Қайталанатын сыйақы қатесін түзету",
+    "Ескі параметрлерді жою",
+    "Белгішелер мен іс-шара суреттерін жаңарту"
+  ],
+  "ne-NP": [
+    "परियोजना तयार गरियो",
+    "स्थानीय बिल्डका निर्देशन थपियो",
+    "दोहोरो पुरस्कारको समस्या सच्याइयो",
+    "पुराना सेटिङहरू हटाइयो",
+    "आइकन र कार्यक्रमका तस्बिर अद्यावधिक गरियो"
+  ],
+  "pa-IN": [
+    "ਪ੍ਰੋਜੈਕਟ ਸੈੱਟਅੱਪ ਕੀਤਾ",
+    "ਸਥਾਨਕ ਬਿਲਡ ਲਈ ਹਦਾਇਤਾਂ ਜੋੜੀਆਂ",
+    "ਦੁਹਰੇ ਇਨਾਮ ਦੀ ਸਮੱਸਿਆ ਠੀਕ ਕੀਤੀ",
+    "ਪੁਰਾਣੀਆਂ ਸੈਟਿੰਗਾਂ ਹਟਾਈਆਂ",
+    "ਆਈਕਨ ਅਤੇ ਇਵੈਂਟ ਦੀਆਂ ਤਸਵੀਰਾਂ ਅੱਪਡੇਟ ਕੀਤੀਆਂ"
+  ],
+  "mr-IN": [
+    "प्रकल्प तयार केला",
+    "स्थानिक बिल्डच्या सूचना जोडल्या",
+    "दुबार बक्षिसांची समस्या सोडवली",
+    "जुन्या सेटिंग्ज काढल्या",
+    "चिन्हे आणि कार्यक्रमाची चित्रे अद्ययावत केली"
+  ],
+  "gu-IN": [
+    "પ્રોજેક્ટ સેટ કર્યો",
+    "સ્થાનિક બિલ્ડની સૂચનાઓ ઉમેરી",
+    "બેવડા ઇનામની સમસ્યા સુધારી",
+    "જૂનાં સેટિંગ્સ દૂર કર્યાં",
+    "ચિહ્નો અને ઇવેન્ટનાં ચિત્રો અપડેટ કર્યાં"
+  ],
+  "ta-IN": [
+    "திட்டத்தை அமைத்தல்",
+    "உள்ளூர் உருவாக்க வழிமுறைகளைச் சேர்த்தல்",
+    "இரட்டை வெகுமதி சிக்கலைச் சரிசெய்தல்",
+    "பழைய அமைப்புகளை அகற்றுதல்",
+    "சின்னங்களையும் நிகழ்வுப் படங்களையும் புதுப்பித்தல்"
+  ],
+  "te-IN": [
+    "ప్రాజెక్ట్ ఏర్పాటు",
+    "స్థానిక బిల్డ్ సూచనలు జోడించాం",
+    "బహుమతి రెండుసార్లు వచ్చే సమస్యను పరిష్కరించాం",
+    "పాత సెట్టింగ్‌లను తొలగించాం",
+    "చిహ్నాలు మరియు కార్యక్రమ చిత్రాలను నవీకరించాం"
+  ],
+  "kn-IN": [
+    "ಯೋಜನೆಯನ್ನು ಹೊಂದಿಸಲಾಗಿದೆ",
+    "ಸ್ಥಳೀಯ ನಿರ್ಮಾಣದ ಸೂಚನೆಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
+    "ಎರಡು ಬಾರಿ ಬಹುಮಾನ ಬರುವ ದೋಷ ಸರಿಪಡಿಸಲಾಗಿದೆ",
+    "ಹಳೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+    "ಐಕಾನ್‌ಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮದ ಚಿತ್ರಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ"
+  ],
+  "ml-IN": [
+    "പദ്ധതി സജ്ജമാക്കി",
+    "പ്രാദേശിക ബിൽഡ് നിർദ്ദേശങ്ങൾ ചേർത്തു",
+    "ഇരട്ട സമ്മാന പ്രശ്നം പരിഹരിച്ചു",
+    "പഴയ ക്രമീകരണങ്ങൾ നീക്കി",
+    "ഐക്കണുകളും പരിപാടിയുടെ ചിത്രങ്ങളും പുതുക്കി"
+  ],
+  "or-IN": [
+    "ପ୍ରକଳ୍ପ ପ୍ରସ୍ତୁତି",
+    "ସ୍ଥାନୀୟ ବିଲ୍ଡ ନିର୍ଦ୍ଦେଶ ଯୋଡ଼ାଗଲା",
+    "ଦୁଇଥର ପୁରସ୍କାର ମିଳିବା ସମସ୍ୟା ସୁଧାର ହେଲା",
+    "ପୁରୁଣା ସେଟିଂସ୍ ହଟାଗଲା",
+    "ଆଇକନ୍ ଓ କାର୍ଯ୍ୟକ୍ରମ ଚିତ୍ର ଅଦ୍ୟତନ ହେଲା"
+  ],
+  "am-ET": [
+    "ፕሮጀክቱን ማዘጋጀት",
+    "የአካባቢ ግንባታ መመሪያ መጨመር",
+    "ተደጋጋሚ ሽልማትን ማስተካከል",
+    "የቆዩ ቅንብሮችን ማስወገድ",
+    "አዶዎችንና የዝግጅት ምስሎችን ማዘመን"
+  ],
+  "km-KH": [
+    "រៀបចំគម្រោង",
+    "បន្ថែមការណែនាំសម្រាប់ការបង្កើតក្នុងម៉ាស៊ីន",
+    "កែបញ្ហាទទួលរង្វាន់ស្ទួន",
+    "លុបការកំណត់ចាស់",
+    "ធ្វើបច្ចុប្បន្នភាពរូបតំណាង និងរូបភាពព្រឹត្តិការណ៍"
+  ],
+  "my-MM": [
+    "ပရောဂျက် စတင်ပြင်ဆင်ခြင်း",
+    "စက်တွင်းတည်ဆောက်နည်း ထည့်သွင်းခြင်း",
+    "ဆုနှစ်ကြိမ်ရသည့် ပြဿနာကို ပြင်ဆင်ခြင်း",
+    "ဆက်တင်အဟောင်းများ ဖယ်ရှားခြင်း",
+    "အိုင်ကွန်နှင့် ပွဲဓာတ်ပုံများ ပြင်ဆင်ခြင်း"
+  ],
+  "si-LK": [
+    "ව්‍යාපෘතිය සැකසීම",
+    "දේශීය ගොඩනැගීමේ උපදෙස් එක් කිරීම",
+    "දෙවරක් ත්‍යාග ලැබීමේ දෝෂය නිවැරදි කිරීම",
+    "පැරණි සැකසුම් ඉවත් කිරීම",
+    "අයිකන සහ උත්සව රූප යාවත්කාලීන කිරීම"
+  ]
+}

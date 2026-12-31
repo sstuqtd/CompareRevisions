@@ -16,6 +16,8 @@ MacOS konstruksiyaları imzasızdır və Mac-da sınaqdan keçirilməyib.
 
 Arxivi çıxarın və Subversion komanda xətti müştərisini quraşdırın. İşləyən nüsxə və ya anbar URL-sini açın. Jurnal yükləyin, iki düzəliş seçin və onları müqayisə edin. Silinmiş fayllar ixrac zamanı atlanır.
 
+![Təftiş tarixi · Azərbaycan](../screenshots/compare-az-AZ.png)
+
 ## Dil · JSON
 
 **Parametrlər → Dil qovluğunu açın** → `az-AZ.json` → **Tərcümələri yenidən yükləyin**
@@ -26,4 +28,4 @@ Yeni dil əlavə etmək üçün [`da-DK.json`](../examples/da-DK.json) faylını
 
 [`az-AZ.json`](../../src/CompareRevisions.Core/Locales/az-AZ.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Parametrlər · Azərbaycan](../screenshots/languages-az-AZ.png)

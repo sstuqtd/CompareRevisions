@@ -120,9 +120,11 @@ def release_docs() -> dict[str, bytes]:
     """Keep the packaged README, quick starts and screenshots usable offline."""
     files = {name: (ROOT / name).read_bytes() for name in
              ("README.md", "README.en.md", "DEVELOPMENT.md", "LICENSE", "docs/examples/da-DK.json")}
-    for image in ("compare-zh.png", "compare-en.png", "languages-zh.png", "languages-en.png"):
-        name = f"docs/screenshots/{image}"
-        files[name] = (ROOT / name).read_bytes()
+    for locale in sorted((ROOT / "src/CompareRevisions.Core/Locales").glob("*.json")):
+        suffix = {"zh-CN": "zh", "en-US": "en"}.get(locale.stem, locale.stem)
+        for view in ("compare", "languages"):
+            name = f"docs/screenshots/{view}-{suffix}.png"
+            files[name] = (ROOT / name).read_bytes()
     for guide in sorted((ROOT / "docs/i18n").glob("*.md")):
         # The repository's JSON source files are not part of the installed app.
         text = guide.read_text("utf-8").replace(

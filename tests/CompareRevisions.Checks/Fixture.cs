@@ -8,7 +8,7 @@ public sealed class Fixture : IDisposable
 {
     private readonly DirectoryInfo _base = Directory.CreateTempSubdirectory("CR-fixture-");
     public string Base => _base.FullName;
-    public string Wc => Path.Combine(Base, "wc");
+    public string Wc => Path.Combine(Base, "DemoProject");
     public string Url => new Uri(Path.Combine(Base, "repo")).AbsoluteUri;
     public const string ChinesePath = "Assets/美术 #1/场景 a@2%#x.txt";
     public const string Localized = "Assets/语言_言語_언어/café_Москва_東京_서울.txt";

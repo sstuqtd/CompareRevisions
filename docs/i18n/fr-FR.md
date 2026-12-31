@@ -16,6 +16,8 @@ Les versions de macOS ne sont pas signées et n'ont pas été testées sur un Ma
 
 Extrayez l'archive et installez le client de ligne de commande Subversion. Ouvrez une copie de travail ou une URL de référentiel. Chargez le journal, sélectionnez deux révisions et comparez-les. Les fichiers supprimés sont ignorés lors de l'exportation.
 
+![Révisions · Français](../screenshots/compare-fr-FR.png)
+
 ## Langue · JSON
 
 **Paramètres → Ouvrir le dossier de langue** → `fr-FR.json` → **Recharger les traductions**
@@ -26,4 +28,4 @@ Pour ajouter une langue, copiez [`da-DK.json`](../examples/da-DK.json) dans ce d
 
 [`fr-FR.json`](../../src/CompareRevisions.Core/Locales/fr-FR.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Paramètres · Français](../screenshots/languages-fr-FR.png)

@@ -16,6 +16,8 @@ Sestavení macOS jsou nepodepsané a nebyly testovány na Macu.
 
 Rozbalte archiv a nainstalujte klienta příkazového řádku Subversion. Otevřete pracovní kopii nebo adresu URL úložiště. Načtěte protokol, vyberte dvě revize a porovnejte je. Smazané soubory jsou během exportu přeskočeny.
 
+![Historie revizí · Čeština](../screenshots/compare-cs-CZ.png)
+
 ## Jazyk · JSON
 
 **Nastavení → Otevřete složku jazyků** → `cs-CZ.json` → **Znovu načíst překlady**
@@ -26,4 +28,4 @@ Nový jazyk přidáte zkopírováním souboru [`da-DK.json`](../examples/da-DK.j
 
 [`cs-CZ.json`](../../src/CompareRevisions.Core/Locales/cs-CZ.json)
 
-![CompareRevisions](../screenshots/compare-en.png)
+![Nastavení · Čeština](../screenshots/languages-cs-CZ.png)

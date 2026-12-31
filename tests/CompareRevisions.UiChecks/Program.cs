@@ -15,6 +15,7 @@ namespace CompareRevisions.UiChecks;
 internal static partial class Program
 {
     private static string _output = "";
+    private static bool _screenshotsOnly;
     private static Fixture _fixture = null!;
     private static IClassicDesktopStyleApplicationLifetime Desktop =>
         (IClassicDesktopStyleApplicationLifetime)Application.Current!.ApplicationLifetime!;
@@ -66,13 +67,20 @@ internal static partial class Program
     {
         Console.OutputEncoding=Encoding.UTF8;
         _output=Directory.CreateDirectory(args.FirstOrDefault()??"artifacts/ui").FullName;
+        _screenshotsOnly=args.Contains("--screenshots");
         using var fixture = new Fixture();
         _fixture=fixture;
         _fixture.Create();
         Environment.SetEnvironmentVariable("COMPARE_REVISIONS_HOME",Path.Combine(_fixture.Base,"settings"));
         var builder=CompareRevisions.Program.BuildAvaloniaApp();
         builder.AfterSetup(_=>Dispatcher.UIThread.Post(PerformChecks));
-        return builder.StartWithClassicDesktopLifetime([]);
+        var originalDirectory=Environment.CurrentDirectory;
+        try
+        {
+            if (_screenshotsOnly) Environment.CurrentDirectory=fixture.Base;
+            return builder.StartWithClassicDesktopLifetime([]);
+        }
+        finally { Environment.CurrentDirectory=originalDirectory; }
     }
 
     private static async Task OpenRowMenu(Window main, DataGrid grid, object row)
@@ -215,9 +223,9 @@ internal static partial class Program
             Check(main.Title=="CompareRevisions","ASCII-only native window title");
             var language=main.Get<ComboBox>("LanguageBox");
             language.SelectedIndex=1;
-            await Save(main,"01-empty");
+            if (!_screenshotsOnly) await Save(main,"01-empty");
             var source=main.Get<TextBox>("SourceBox");
-            source.Text=_fixture.Wc;
+            source.Text=_screenshotsOnly ? Path.GetFileName(_fixture.Wc) : _fixture.Wc;
             main.Click("LoadButton");
             var log=main.Get<DataGrid>("LogGrid");
             var results=main.Get<DataGrid>("FileGrid");
@@ -225,15 +233,18 @@ internal static partial class Program
             await Until(()=>log.ItemsSource?.Cast<object>().Count()==5 && main.Get<Button>("CompareButton").IsEnabled, "loaded five revisions");
             Check(main.Get<TextBox>("RevisionA").Text=="4" && main.Get<TextBox>("RevisionB").Text=="5","latest vs previous");
             var rows=log.ItemsSource!.Cast<LogRow>().ToList();
-            await CheckEndpoints(main,log,rows);
+            if (!_screenshotsOnly) await CheckEndpoints(main,log,rows);
             log.SelectedItems.Clear();
             log.SelectedItems.Add(rows[0]);
             log.SelectedItems.Add(rows[3]);
             Check(main.Get<TextBox>("RevisionA").Text=="2" && main.Get<TextBox>("RevisionB").Text=="5","select two revisions");
             main.Click("CompareButton");
             await Until(()=>status.Text?.Contains("比较完成")==true,"binary comparison");
-            await Save(main,"02-binary");
-            await CheckChangeOptions(main);
+            if (!_screenshotsOnly)
+            {
+                await Save(main,"02-binary");
+                await CheckChangeOptions(main);
+            }
             main.Click("OptionsButton");
             var options=await Dialog<OptionsWindow>();
             options.Get<TextBox>("Folders").Text="Library";
@@ -243,10 +254,17 @@ internal static partial class Program
             options.Get<CheckBox>("EmptyLines").IsChecked=true;
             options.Get<CheckBox>("IgnoreCase").IsChecked=true;
             options.Get<TextBox>("Expressions").Text=@"^build:\s*\d+$";
-            await Save(options,"03-rules");
+            if (!_screenshotsOnly) await Save(options,"03-rules");
             options.Click("SaveOptions");
             await Until(()=>status.Text?.Contains("3 项已忽略")==true && main.Get<Button>("ExportButton").IsEnabled,"apply three ignores");
             Check(status.Text!.Contains("2 项相同"),"rule equal counts");
+            if (_screenshotsOnly)
+            {
+                await CaptureDocumentation(main, rows);
+                Console.WriteLine("PASS: localized documentation screenshots");
+                Desktop.Shutdown(0);
+                return;
+            }
             await Save(main,"04-results");
             language.SelectedIndex=2;
             await Until(()=>status.Text?.Contains("Comparison complete")==true,"live English switch");
