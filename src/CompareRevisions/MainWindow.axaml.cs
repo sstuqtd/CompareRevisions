@@ -36,8 +36,11 @@ public partial class MainWindow : Window
     {
         _cache = new RevisionCache(_svn);
         LoadLanguage(_settings.Language);
+        ApplyResources();
         InitializeComponent();
-        LanguageBox.SelectedIndex = _settings.Language switch { "zh-CN" => 1, "en-US" => 2, _ => 0 };
+        foreach (var code in LanguageCodes.Skip(1))
+            LanguageBox.Items.Add(new ComboBoxItem {Content=Strings.NativeName(code)});
+        LanguageBox.SelectedIndex = Math.Max(0,Array.IndexOf(LanguageCodes,_settings.Language));
         TranslateHeaders();
         BuildFilters();
         BinaryMode.IsChecked = true;

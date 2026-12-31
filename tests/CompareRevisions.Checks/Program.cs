@@ -31,6 +31,17 @@ internal static class Program
             System.Text.CompositeFormat.Parse(Strings.Current[p.Key]).MinimumArgumentCount),"localization parameters match");
         Strings.Select("zh-CN");
         using var fixture = new Fixture();
+        foreach (var code in Strings.Languages)
+        {
+            Strings.Select(code);
+            Check(zh.Keys.Order().SequenceEqual(Strings.Current.Keys.Order()) &&
+                zh.All(p=>System.Text.CompositeFormat.Parse(p.Value).MinimumArgumentCount==
+                System.Text.CompositeFormat.Parse(Strings.Current[p.Key]).MinimumArgumentCount)
+                && Strings.T("CsvHeader").Split(',').Length==12, "catalog "+code);
+        }
+        Check(Strings.Resolve(new System.Globalization.CultureInfo("zh-HK"))=="zh-TW" &&
+              Strings.Resolve(new System.Globalization.CultureInfo("fr-CA"))=="fr-FR","regional defaults");
+        Strings.Select("zh-CN");
         TestLocal(fixture.Base);
         fixture.Create();
         var svn = new SvnClient();

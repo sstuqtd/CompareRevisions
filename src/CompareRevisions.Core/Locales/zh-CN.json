@@ -280,5 +280,9 @@
   "FallbackEncoding": "非 UTF 文本编码",
   "AutomaticEncoding": "自动（常见文本尝试 GB18030）",
   "StrictUnicode": "只接受 Unicode",
-  "IgnoreCaseLabel": "忽略字母大小写"
+  "IgnoreCaseLabel": "忽略字母大小写",
+  "OpenLanguages": "打开语言目录",
+  "ReloadLanguages": "重新加载翻译",
+  "InvalidLanguage": "请检查翻译文件 {0}",
+  "NativeName": "简体中文"
 }

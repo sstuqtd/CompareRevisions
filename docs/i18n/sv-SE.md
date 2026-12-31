@@ -1,0 +1,25 @@
+# CompareRevisions · Svenska
+
+[English](../../README.en.md) · [简体中文](../../README.md)
+
+## Ladda ner · v1.0.2
+
+> De ytterligare språken är tillgängliga i källbygget. Version 1.0.2 inkluderar endast engelska och förenklad kinesiska.
+
+- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip)
+- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip)
+- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip)
+- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz)
+- [Kontrollsummor](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+
+MacOS-versionerna är osignerade och har inte testats på en Mac.
+
+## Snabbstart
+
+Extrahera arkivet och installera Subversions kommandoradsklient. Öppna en arbetskopia eller arkiv-URL. Ladda loggen, välj två versioner och jämför dem. Raderade filer hoppas över under exporten.
+
+För att redigera översättningar, öppna språkmappen i Inställningar. Redigera JSON-filen för ditt språk, behåll numrerade platshållare oförändrade och ladda sedan om översättningar.
+
+[`sv-SE.json`](../../src/CompareRevisions.Core/Locales/sv-SE.json)
+
+![CompareRevisions](../screenshots/compare-en.png)

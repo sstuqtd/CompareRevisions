@@ -21,7 +21,7 @@ CompareRevisions 使用 C#、.NET 10 和 Avalonia 11.3。桌面宿主与比较�
 | `src/CompareRevisions/PreviewWindow.Images.cs` | 双栏图片、透明棋盘格、同步缩放和拖动 |
 | `src/CompareRevisions.Core/Model.cs` | `IsExportable` 统一排除删除、相同、忽略和失败项 |
 | `src/CompareRevisions.Core/ExportService.cs` | 在生成文件、目录及清单之前重新过滤，写入独立临时目录，完成后改名 |
-| `src/CompareRevisions.Core/Locales` | 简体中文和英文资源，界面与核心共享 |
+| `src/CompareRevisions.Core/Locales` | 多语言 JSON 资源，界面与核心共享 |
 | `tests/CompareRevisions.Checks` | 独立 SVN 测试仓库和内容断言 |
 | `tests/CompareRevisions.UiChecks` | 原生桌面窗口流程及截图 |
 | `build/package.py` | 构建及打包带运行时的四种架构 |
@@ -39,7 +39,7 @@ dotnet run --project src/CompareRevisions -c Release
 
 Windows 原始工作区可通过 `.\build.ps1 -Action Build` 使用本地便携 SDK。`Run` 启动程序，`Check` 和 `CheckUI` 分别运行核心和桌面测试，`Publish` 生成发行包。脚本优先使用工作区 `.tools/dotnet` 下的 SDK，再尝试 PATH。便携 SDK 和开发缓存都不进源码包。
 
-统一语言选择保存在应用本地设置中。增加语言时，复制 `Locales/en-US.json`，保留全部键和格式参数，在 `Strings.DefaultLanguage`、`MainWindow.axaml` 及语言选项到区域名的映射中加入新选项。用英文或其他纯 ASCII 标识作为系统原生窗口标题，多语言路径和标签在窗口内容区绘制。第三方 SVN 输出和系统异常保留原文。
+统一语言选择保存在应用本地设置中。增加语言时，复制 `Locales/en-US.json`，保留全部键和格式参数，文件名使用区域代码，`NativeName` 使用该语言的自称。重新编译后会自动列在语言菜单中。用户也可以直接从设置打开语言目录，修改当前语言的 JSON 副本。缺少的键沿用内置文本，错误的格式参数会阻止本次重新加载。用英文或其他纯 ASCII 标识作为系统原生窗口标题，多语言路径和标签在窗口内容区绘制。第三方 SVN 输出和系统异常保留原文。
 
 ## 回归与发布
 

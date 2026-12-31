@@ -1,5 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+using CompareRevisions.Core;
 
 namespace CompareRevisions;
 
@@ -14,6 +16,7 @@ public partial class SettingsWindow : Window
     internal SettingsWindow(LocalSettings current)
     {
         InitializeComponent();
+        LanguageStatus.Text=Strings.Language+".json";
         AnimationToggle.IsChecked=current.SwapAnimation;
         SoundToggle.IsChecked=current.SwapSound;
         Volume.Value=Math.Clamp(current.SoundVolume,0,100);
@@ -24,6 +27,29 @@ public partial class SettingsWindow : Window
         DemoA.Text=$"A   r{_a}";
         DemoB.Text=$"B   r{_b}";
         Closed+=(_,_)=>_motion.Stop();
+    }
+
+    private async void OpenLanguagesClick(object? sender,RoutedEventArgs args)
+    {
+        var path=LocalSettings.LanguageDirectory;
+        try
+        {
+            Strings.CreateTemplate(path);
+            var folder=await StorageProvider.TryGetFolderFromPathAsync(path);
+            if (folder==null || !await Launcher.LaunchFileAsync(folder)) LanguageStatus.Text=T("CannotOpen",path);
+        }
+        catch(Exception e) { LanguageStatus.Text=e.Message; }
+    }
+
+    private void ReloadClick(object? sender,RoutedEventArgs args)
+    {
+        try
+        {
+            Strings.Reload(LocalSettings.LanguageDirectory);
+            (Owner as MainWindow)?.RefreshTranslations();
+            LanguageStatus.Text="✓ "+Strings.Language+".json";
+        }
+        catch(Exception e) { LanguageStatus.Text=T("InvalidLanguage",Strings.Language+".json")+" "+e.Message; }
     }
 
     private void UpdateVolume()

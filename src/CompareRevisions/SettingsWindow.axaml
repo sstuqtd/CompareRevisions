@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:CompareRevisions" x:Class="CompareRevisions.SettingsWindow" Title="CompareRevisions - Settings"
-        Width="550" Height="584" MinWidth="480" MinHeight="430" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+        Width="580" Height="680" MinWidth="480" MinHeight="430" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
   <Grid RowDefinitions="*,Auto">
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
       <StackPanel Spacing="12" Margin="16">
@@ -47,6 +47,16 @@
             <TextBlock Classes="hint" Margin="28,0,0,4" TextWrapping="Wrap" Text="{DynamicResource L.FixedOrderHint}"/>
             <CheckBox x:Name="ResetSize" Content="{DynamicResource L.ResetHistorySize}"/>
             <TextBlock Classes="hint" Margin="28,0,0,2" TextWrapping="Wrap" Text="{DynamicResource L.ResetSizeHint}"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Padding="17,14">
+          <StackPanel Spacing="6">
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="{DynamicResource L.Language}"/>
+            <WrapPanel>
+              <Button Margin="0,0,6,4" Click="OpenLanguagesClick" Content="{DynamicResource L.OpenLanguages}"/>
+              <Button Margin="0,0,0,4" x:Name="ReloadLanguages" Click="ReloadClick" Content="{DynamicResource L.ReloadLanguages}"/>
+            </WrapPanel>
+            <TextBlock x:Name="LanguageStatus" Classes="hint" TextWrapping="Wrap"/>
           </StackPanel>
         </Border>
       </StackPanel>

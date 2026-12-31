@@ -33,12 +33,10 @@
           <Button x:Name="LoadButton" Classes="primary" Click="LoadClick" Height="37" ToolTip.Tip="{DynamicResource L.RefreshTip}">
             <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Refresh"/><TextBlock Text="{DynamicResource L.LoadLog}"/></StackPanel>
           </Button>
-          <ComboBox x:Name="LanguageBox" Width="110" Height="37" Padding="10,4" VerticalAlignment="Center"
+          <ComboBox x:Name="LanguageBox" Width="136" MaxDropDownHeight="370" Height="37" Padding="10,4" VerticalAlignment="Center"
                     VerticalContentAlignment="Center" FontSize="13" BorderBrush="#D3DDEB" Background="White"
                     ToolTip.Tip="{DynamicResource L.Language}" SelectionChanged="LanguageChanged">
             <ComboBoxItem Content="{DynamicResource L.LanguageAuto}"/>
-            <ComboBoxItem Content="简体中文"/>
-            <ComboBoxItem Content="English"/>
           </ComboBox>
           <Button x:Name="SettingsButton" Click="SettingsClick" Width="37" Height="37" Padding="0"
                   ToolTip.Tip="{DynamicResource L.Settings}" AutomationProperties.Name="{DynamicResource L.Settings}">
@@ -163,11 +161,13 @@
           </StackPanel>
           <Canvas x:Name="SwapLayer" IsHitTestVisible="False"/>
           </Grid>
-          <StackPanel x:Name="Modes" Grid.Column="1" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+          <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Center">
+          <StackPanel x:Name="Modes" Orientation="Horizontal" Spacing="12">
             <RadioButton x:Name="CrcMode" GroupName="Mode" Content="{DynamicResource L.Crc}" IsCheckedChanged="ModeChanged" ToolTip.Tip="{DynamicResource L.CrcTip}"/>
             <RadioButton x:Name="BinaryMode" GroupName="Mode" Content="{DynamicResource L.Binary}" IsCheckedChanged="ModeChanged" ToolTip.Tip="{DynamicResource L.BinaryTip}"/>
             <RadioButton x:Name="RulesMode" GroupName="Mode" Content="{DynamicResource L.Rules}" IsCheckedChanged="ModeChanged" ToolTip.Tip="{DynamicResource L.RulesTip}"/>
           </StackPanel>
+          </Viewbox>
           <Button Grid.Column="2" Height="36" x:Name="OptionsButton" Click="OptionsClick" Padding="11,6">
             <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Filter"/><TextBlock x:Name="OptionsLabel" Text="{DynamicResource L.Options}"/></StackPanel>
           </Button>
@@ -190,7 +190,9 @@
               <StackPanel Orientation="Horizontal" Spacing="7"><l:Glyph Kind="Download"/><TextBlock Text="{DynamicResource L.Export}"/></StackPanel>
             </Button>
           </Grid>
-          <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="9,0,10,8" x:Name="Filters" Spacing="3"/>
+          <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel Orientation="Horizontal" Margin="9,0,10,8" x:Name="Filters" Spacing="3"/>
+          </ScrollViewer>
           <DataGrid Grid.Row="2" x:Name="FileGrid" AutoGenerateColumns="False"
                     DoubleTapped="FileDoubleTapped" KeyDown="FileKeyDown" SelectionChanged="FileSelectionChanged">
             <DataGrid.ContextMenu>

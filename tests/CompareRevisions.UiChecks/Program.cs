@@ -255,6 +255,34 @@ internal static partial class Program
             Check(results.ItemsSource!.Cast<FileRow>().Any(r=>r.Detail.Contains("Text · line")),"localized results");
             Check(main.Get<TextBox>("FileSearch").Watermark=="Search name or path","localization updates XAML labels");
             await Save(main,"10-english");
+            foreach(var code in Strings.Languages.Order())
+            {
+                language.SelectedIndex=Array.IndexOf(MainWindow.LanguageCodes,code);
+                await Task.Delay(45);
+                Check(Strings.Language==code && main.Get<TextBox>("FileSearch").Watermark==Strings.T("SearchFiles")
+                    && main.Get<TextBox>("RevisionA").Text=="2" && main.Get<TextBox>("RevisionB").Text=="5"
+                    && main.Get<Button>("ExportButton").IsEnabled, "switch "+code);
+                await Save(main,"locale-"+code);
+            }
+            language.SelectedIndex=2;
+            main.Click("SettingsButton");
+            var translations=await Dialog<SettingsWindow>();
+            Strings.CreateTemplate(LocalSettings.LanguageDirectory);
+            var editPath=Path.Combine(LocalSettings.LanguageDirectory,"en-US.json");
+            File.WriteAllText(editPath,"{\"SearchFiles\":\"Custom label\"}");
+            Strings.CreateTemplate(LocalSettings.LanguageDirectory);
+            translations.Click("ReloadLanguages");
+            Check(main.Get<TextBox>("FileSearch").Watermark=="Custom label","live translation reload");
+            File.WriteAllText(editPath,"{\"SearchFiles\":\"{0}\"}");
+            translations.Click("ReloadLanguages");
+            Check(Strings.T("SearchFiles")=="Custom label" && translations.Get<TextBlock>("LanguageStatus").Text!.Contains("en-US.json"),"reject invalid placeholder");
+            File.WriteAllText(editPath,"{");
+            translations.Click("ReloadLanguages");
+            Check(Strings.T("SearchFiles")=="Custom label","malformed JSON retains last valid translation");
+            File.Delete(editPath);
+            translations.Click("ReloadLanguages");
+            translations.Click("CancelSettings");
+            Check(main.Get<TextBox>("FileSearch").Watermark=="Search name or path","restore translation");
             Check(status.Text?.StartsWith("Comparison complete")==true,"localized summary remains active");
             await OpenRowMenu(main,log,rows[1]);
             log.ContextMenu!.Close();

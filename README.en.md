@@ -1,6 +1,6 @@
 # CompareRevisions
 
-Browse SVN history, compare two committed revisions and export changed files. The top-right menu switches between System, 简体中文 and English. Switching languages keeps your selection and report. SVN messages, paths, authors and file contents retain their original text.
+Browse SVN history, compare two committed revisions and export changed files. Choose a language at the top right or follow your system language. Switching languages keeps your selection and report. SVN messages, paths, authors and file contents retain their original text.
 
 ## Download v1.0.2
 
@@ -14,6 +14,14 @@ Extract the archive for your platform and install the SVN command-line client se
 | Linux x64 | [TAR.GZ](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz) |
 
 [Release notes](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.2) · [SHA-256 checksums](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+
+<!-- languages -->
+## Languages and quick starts
+
+The source build includes the languages below. New translations are machine-assisted and welcome review. The v1.0.2 downloads include English and Simplified Chinese only. Choose a language, then select **Settings → Open language folder**. Edit the UTF-8 JSON file, preserving keys and placeholders such as {0}. Click **Reload translations**. Delete the local file and reload to restore the built-in text.
+
+[Русский](docs/i18n/ru-RU.md) · [한국어](docs/i18n/ko-KR.md) · [Français](docs/i18n/fr-FR.md) · [Deutsch](docs/i18n/de-DE.md) · [日本語](docs/i18n/ja-JP.md) · [Español](docs/i18n/es-ES.md) · [Português](docs/i18n/pt-BR.md) · [हिन्दी](docs/i18n/hi-IN.md) · [العربية](docs/i18n/ar-SA.md) · [Indonesia](docs/i18n/id-ID.md) · [বাংলা](docs/i18n/bn-BD.md) · [Tiếng Việt](docs/i18n/vi-VN.md) · [Türkçe](docs/i18n/tr-TR.md) · [Italiano](docs/i18n/it-IT.md) · [Українська](docs/i18n/uk-UA.md) · [Polski](docs/i18n/pl-PL.md) · [فارسی](docs/i18n/fa-IR.md) · [اردو](docs/i18n/ur-PK.md) · [ไทย](docs/i18n/th-TH.md) · [Nederlands](docs/i18n/nl-NL.md) · [ਪੰਜਾਬੀ](docs/i18n/pa-IN.md) · [Kiswahili](docs/i18n/sw-KE.md) · [తెలుగు](docs/i18n/te-IN.md) · [मराठी](docs/i18n/mr-IN.md) · [தமிழ்](docs/i18n/ta-IN.md) · [Filipino](docs/i18n/fil-PH.md) · [ગુજરાતી](docs/i18n/gu-IN.md) · [ಕನ್ನಡ](docs/i18n/kn-IN.md) · [മലയാളം](docs/i18n/ml-IN.md) · [Melayu](docs/i18n/ms-MY.md) · [Română](docs/i18n/ro-RO.md) · [Čeština](docs/i18n/cs-CZ.md) · [Magyar](docs/i18n/hu-HU.md) · [Ελληνικά](docs/i18n/el-GR.md) · [Svenska](docs/i18n/sv-SE.md) · [עברית](docs/i18n/he-IL.md) · [नेपाली](docs/i18n/ne-NP.md) · [Oʻzbek](docs/i18n/uz-UZ.md) · [Azərbaycan](docs/i18n/az-AZ.md) · [Қазақша](docs/i18n/kk-KZ.md) · [አማርኛ](docs/i18n/am-ET.md) · [ଓଡ଼ିଆ](docs/i18n/or-IN.md) · [မြန်မာ](docs/i18n/my-MM.md) · [ខ្មែរ](docs/i18n/km-KH.md) · [සිංහල](docs/i18n/si-LK.md) · [繁體中文](docs/i18n/zh-TW.md)
+<!-- end languages -->
 
 ## Interface
 

@@ -18,11 +18,19 @@ A cross-platform desktop tool for comparing SVN revisions, featuring binary, CRC
 
 [版本说明](https://github.com/sstuqtd/CompareRevisions/releases/tag/v1.0.2) · [SHA-256 校验值](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
 
+<!-- languages -->
+## 界面语言与快速入门
+
+以下语言在新版源码中提供，包含机器初译，欢迎校对。v1.0.2 安装包仅含简体中文和英文。选好语言后，进入 **设置 → 打开语言目录**，编辑当前语言的 UTF-8 JSON 文件。保留键名及 {0} 等占位符，点击 **重新加载翻译**。删除该文件后重新加载即可恢复内置翻译。
+
+[Русский](docs/i18n/ru-RU.md) · [한국어](docs/i18n/ko-KR.md) · [Français](docs/i18n/fr-FR.md) · [Deutsch](docs/i18n/de-DE.md) · [日本語](docs/i18n/ja-JP.md) · [Español](docs/i18n/es-ES.md) · [Português](docs/i18n/pt-BR.md) · [हिन्दी](docs/i18n/hi-IN.md) · [العربية](docs/i18n/ar-SA.md) · [Indonesia](docs/i18n/id-ID.md) · [বাংলা](docs/i18n/bn-BD.md) · [Tiếng Việt](docs/i18n/vi-VN.md) · [Türkçe](docs/i18n/tr-TR.md) · [Italiano](docs/i18n/it-IT.md) · [Українська](docs/i18n/uk-UA.md) · [Polski](docs/i18n/pl-PL.md) · [فارسی](docs/i18n/fa-IR.md) · [اردو](docs/i18n/ur-PK.md) · [ไทย](docs/i18n/th-TH.md) · [Nederlands](docs/i18n/nl-NL.md) · [ਪੰਜਾਬੀ](docs/i18n/pa-IN.md) · [Kiswahili](docs/i18n/sw-KE.md) · [తెలుగు](docs/i18n/te-IN.md) · [मराठी](docs/i18n/mr-IN.md) · [தமிழ்](docs/i18n/ta-IN.md) · [Filipino](docs/i18n/fil-PH.md) · [ગુજરાતી](docs/i18n/gu-IN.md) · [ಕನ್ನಡ](docs/i18n/kn-IN.md) · [മലയാളം](docs/i18n/ml-IN.md) · [Melayu](docs/i18n/ms-MY.md) · [Română](docs/i18n/ro-RO.md) · [Čeština](docs/i18n/cs-CZ.md) · [Magyar](docs/i18n/hu-HU.md) · [Ελληνικά](docs/i18n/el-GR.md) · [Svenska](docs/i18n/sv-SE.md) · [עברית](docs/i18n/he-IL.md) · [नेपाली](docs/i18n/ne-NP.md) · [Oʻzbek](docs/i18n/uz-UZ.md) · [Azərbaycan](docs/i18n/az-AZ.md) · [Қазақша](docs/i18n/kk-KZ.md) · [አማርኛ](docs/i18n/am-ET.md) · [ଓଡ଼ିଆ](docs/i18n/or-IN.md) · [မြန်မာ](docs/i18n/my-MM.md) · [ខ្មែរ](docs/i18n/km-KH.md) · [සිංහල](docs/i18n/si-LK.md) · [繁體中文](docs/i18n/zh-TW.md)
+<!-- end languages -->
+
 ## 中文说明
 
 浏览 SVN 日志，比较两个已提交的版本，按相对目录导出差异文件。支持工作副本目录、单个已版本化文件和 SVN 仓库 URL。
 
-右上角可切换 **跟随系统、简体中文、English**。跟随系统时中文环境使用简体中文，其他环境使用英文。语言切换不会重新下载文件，仓库中的原始日志、作者、文件名及文件内容保持不变。主窗口使用纯英文原生标题 `CompareRevisions`，避免跨系统标题栏编码问题。
+右上角可切换语言或跟随系统。系统语言不受支持时使用英文。语言切换不会重新下载文件，仓库中的原始日志、作者、文件名及文件内容保持不变。主窗口使用纯英文原生标题 `CompareRevisions`，避免跨系统标题栏编码问题。
 
 ## 界面预览
 

@@ -1,0 +1,25 @@
+# CompareRevisions · 한국어
+
+[English](../../README.en.md) · [简体中文](../../README.md)
+
+## 다운로드 · v1.0.2
+
+> 추가 언어는 소스 빌드에서 사용할 수 있습니다. 버전 1.0.2에는 영어와 중국어 간체만 포함되어 있습니다.
+
+- [Windows x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-win-x64.zip)
+- [macOS 14+ Apple Silicon](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-arm64.zip)
+- [macOS 14+ Intel](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-osx-x64.zip)
+- [Linux x64](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/CompareRevisions-linux-x64.tar.gz)
+- [체크섬](https://github.com/sstuqtd/CompareRevisions/releases/download/v1.0.2/SHA256SUMS.txt)
+
+macOS 빌드는 서명되지 않았으며 Mac에서 테스트되지 않았습니다.
+
+## 빠른 시작
+
+아카이브를 추출하고 Subversion 명령줄 클라이언트를 설치합니다. 작업 복사본 또는 저장소 URL을 엽니다. 로그를 로드하고 두 개정판을 선택한 후 비교하십시오. 내보내기 중에는 삭제된 파일을 건너뜁니다.
+
+번역을 편집하려면 설정에서 언어 폴더를 엽니다. 해당 언어에 맞게 JSON 파일을 편집하고 번호가 매겨진 자리 표시자를 변경하지 않고 유지한 다음 번역을 다시 로드하세요.
+
+[`ko-KR.json`](../../src/CompareRevisions.Core/Locales/ko-KR.json)
+
+![CompareRevisions](../screenshots/compare-en.png)

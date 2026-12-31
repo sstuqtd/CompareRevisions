@@ -6,9 +6,18 @@ namespace CompareRevisions;
 
 public partial class MainWindow
 {
+    internal static readonly string[] LanguageCodes=["auto","zh-CN","en-US",..Strings.Languages
+        .Except(["zh-CN","en-US"]).Order(StringComparer.Ordinal)];
     private static void LoadLanguage(string language)
     {
         Strings.Select(language);
+        try { Strings.Reload(LocalSettings.LanguageDirectory); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or FormatException or InvalidDataException)
+        { /* Invalid overrides fall back to the bundled translation on startup. */ }
+    }
+
+    private static void ApplyResources()
+    {
         var resources=Application.Current!.Resources;
         foreach (var (key,text) in Strings.Current) resources["L."+key]=text;
     }
@@ -35,9 +44,15 @@ public partial class MainWindow
     private void LanguageChanged(object? sender,SelectionChangedEventArgs e)
     {
         if (!_ready || !IsIdle || LanguageBox.SelectedIndex < 0) return;
-        var selected = SelectedRows.Select(x=>x.Value).ToHashSet();
-        _settings.Language = LanguageBox.SelectedIndex switch {1=>"zh-CN",2=>"en-US",_=>"auto"};
+        _settings.Language = LanguageCodes[LanguageBox.SelectedIndex];
         LoadLanguage(_settings.Language);
+        RefreshTranslations();
+    }
+
+    internal void RefreshTranslations()
+    {
+        var selected = SelectedRows.Select(x=>x.Value).ToHashSet();
+        ApplyResources();
         TranslateHeaders();
         BuildFilters();
         if (HasSource)

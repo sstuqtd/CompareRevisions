@@ -82,6 +82,7 @@ internal sealed class LocalSettings
     {
         WriteIndented = true, Converters = { new JsonStringEnumConverter() }
     };
+    internal static string LanguageDirectory => Path.Combine(Path.GetDirectoryName(FileName)!,"languages");
     private static string FileName => Path.Combine(
         Environment.GetEnvironmentVariable("COMPARE_REVISIONS_HOME") ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CompareRevisions"),

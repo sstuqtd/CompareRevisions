@@ -280,5 +280,9 @@
   "FallbackEncoding": "Legacy text encoding",
   "AutomaticEncoding": "Auto (GB18030 fallback)",
   "StrictUnicode": "Unicode only",
-  "IgnoreCaseLabel": "Ignore case"
+  "IgnoreCaseLabel": "Ignore case",
+  "OpenLanguages": "Open language folder",
+  "ReloadLanguages": "Reload translations",
+  "InvalidLanguage": "Check the translation file: {0}",
+  "NativeName": "English"
 }
