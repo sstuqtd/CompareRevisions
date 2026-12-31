@@ -16,7 +16,7 @@ public partial class SettingsWindow : Window
     internal SettingsWindow(LocalSettings current)
     {
         InitializeComponent();
-        LanguageStatus.Text=Strings.Language+".json";
+        UpdateLanguageStatus();
         AnimationToggle.IsChecked=current.SwapAnimation;
         SoundToggle.IsChecked=current.SwapSound;
         Volume.Value=Math.Clamp(current.SoundVolume,0,100);
@@ -41,15 +41,23 @@ public partial class SettingsWindow : Window
         catch(Exception e) { LanguageStatus.Text=e.Message; }
     }
 
+    private void UpdateLanguageStatus(bool reloaded=false)
+    {
+        var custom = Strings.Languages.Where(code=>!Strings.IsBuiltIn(code))
+            .Order(StringComparer.Ordinal).Select(code=>$"{Strings.NativeName(code)} ({code})");
+        var added = string.Join(", ",custom);
+        LanguageStatus.Text = (reloaded ? "✓ " : "") + Strings.LanguageFile +
+            $"   ·   {T("Language")} {Strings.Languages.Count()}" +
+            (added.Length == 0 ? "" : "\n+ " + added);
+        LanguageErrors.IsVisible = Strings.TranslationErrors.Count > 0;
+        LanguageErrors.Text = T("InvalidLanguage", string.Join(", ", Strings.TranslationErrors));
+    }
+
     private void ReloadClick(object? sender,RoutedEventArgs args)
     {
-        try
-        {
-            Strings.Reload(LocalSettings.LanguageDirectory);
-            (Owner as MainWindow)?.RefreshTranslations();
-            LanguageStatus.Text="✓ "+Strings.Language+".json";
-        }
-        catch(Exception e) { LanguageStatus.Text=T("InvalidLanguage",Strings.Language+".json")+" "+e.Message; }
+        if (Owner is not MainWindow main) return;
+        main.ReloadLanguages();
+        UpdateLanguageStatus(true);
     }
 
     private void UpdateVolume()

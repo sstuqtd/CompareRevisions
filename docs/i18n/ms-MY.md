@@ -16,7 +16,13 @@ Binaan macOS tidak ditandatangani dan belum diuji pada Mac.
 
 Ekstrak arkib dan pasang klien baris arahan Subversion. Buka salinan berfungsi atau URL repositori. Muatkan log, pilih dua semakan dan bandingkannya. Fail yang dipadamkan dilangkau semasa eksport.
 
+## Bahasa · JSON
+
+**tetapan → Buka folder bahasa** → `ms-MY.json` → **Muat semula terjemahan**
+
 Untuk mengedit terjemahan, buka folder bahasa dalam Tetapan. Edit fail JSON untuk bahasa anda, pastikan ruang letak bernombor tidak berubah, kemudian muat semula terjemahan.
+
+Untuk menambah bahasa, salin [`da-DK.json`](../examples/da-DK.json) ke dalam folder ini. Klik **Muat semula terjemahan**, tutup tetapan dan pilih **Dansk (da-DK)**.
 
 [`ms-MY.json`](../../src/CompareRevisions.Core/Locales/ms-MY.json)
 

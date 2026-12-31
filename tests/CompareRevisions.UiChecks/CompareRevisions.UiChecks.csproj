@@ -5,5 +5,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/CompareRevisions/CompareRevisions.csproj" />
     <Compile Include="../CompareRevisions.Checks/Fixture.cs" Link="Fixture.cs"/>
+    <None Include="../../docs/examples/da-DK.json" Link="da-DK.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

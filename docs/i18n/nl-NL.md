@@ -16,7 +16,13 @@ De macOS-builds zijn niet ondertekend en niet getest op een Mac.
 
 Pak het archief uit en installeer de Subversion-opdrachtregelclient. Open een werkkopie of repository-URL. Laad het logboek, selecteer twee revisies en vergelijk ze. Verwijderde bestanden worden tijdens het exporteren overgeslagen.
 
+## Taal · JSON
+
+**Instellingen → Taalmap openen** → `nl-NL.json` → **Vertalingen opnieuw laden**
+
 Om vertalingen te bewerken, opent u de taalmap in Instellingen. Bewerk het JSON-bestand voor uw taal, laat de genummerde tijdelijke aanduidingen ongewijzigd en laad de vertalingen opnieuw.
+
+Kopieer [`da-DK.json`](../examples/da-DK.json) naar deze map om een taal toe te voegen. Klik op **Vertalingen opnieuw laden**, sluit de instellingen en kies **Dansk (da-DK)**.
 
 [`nl-NL.json`](../../src/CompareRevisions.Core/Locales/nl-NL.json)
 

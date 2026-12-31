@@ -57,6 +57,7 @@
               <Button Margin="0,0,0,4" x:Name="ReloadLanguages" Click="ReloadClick" Content="{DynamicResource L.ReloadLanguages}"/>
             </WrapPanel>
             <TextBlock x:Name="LanguageStatus" Classes="hint" TextWrapping="Wrap"/>
+            <TextBlock x:Name="LanguageErrors" IsVisible="False" Foreground="{StaticResource Danger}" TextWrapping="Wrap"/>
           </StackPanel>
         </Border>
       </StackPanel>

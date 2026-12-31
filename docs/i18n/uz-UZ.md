@@ -16,7 +16,13 @@ MacOS tuzilmalari imzolanmagan va Macda sinovdan o'tkazilmagan.
 
 Arxivni chiqarib oling va Subversion buyruq qatori mijozini o'rnating. Ishlaydigan nusxa yoki ombor URL manzilini oching. Jurnalni yuklang, ikkita tahrirni tanlang va ularni solishtiring. Eksport paytida o'chirilgan fayllar o'tkazib yuboriladi.
 
+## Til · JSON
+
+**Sozlamalar → Til jildini oching** → `uz-UZ.json` → **Tarjimalarni qayta yuklash**
+
 Tarjimalarni tahrirlash uchun Sozlamalarda til jildini oching. Tilingiz uchun JSON faylini tahrirlang, raqamlangan toʻldiruvchilarni oʻzgarishsiz saqlang, keyin tarjimalarni qayta yuklang.
+
+Yangi til qoʻshish uchun [`da-DK.json`](../examples/da-DK.json) faylini shu jildga nusxalang. **Tarjimalarni qayta yuklash** tugmasini bosing, sozlamalarni yoping va **Dansk (da-DK)** tilini tanlang.
 
 [`uz-UZ.json`](../../src/CompareRevisions.Core/Locales/uz-UZ.json)
 

@@ -119,8 +119,8 @@ def tar_add(t: tarfile.TarFile, name: str, content: bytes, executable: bool = Fa
 def release_docs() -> dict[str, bytes]:
     """Keep the packaged README, quick starts and screenshots usable offline."""
     files = {name: (ROOT / name).read_bytes() for name in
-             ("README.md", "README.en.md", "DEVELOPMENT.md", "LICENSE")}
-    for image in ("compare-zh.png", "compare-en.png"):
+             ("README.md", "README.en.md", "DEVELOPMENT.md", "LICENSE", "docs/examples/da-DK.json")}
+    for image in ("compare-zh.png", "compare-en.png", "languages-zh.png", "languages-en.png"):
         name = f"docs/screenshots/{image}"
         files[name] = (ROOT / name).read_bytes()
     for guide in sorted((ROOT / "docs/i18n").glob("*.md")):

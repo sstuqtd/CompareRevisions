@@ -16,7 +16,13 @@ Die macOS-Builds sind nicht signiert und wurden nicht auf einem Mac getestet.
 
 Extrahieren Sie das Archiv und installieren Sie den Subversion-Befehlszeilen-Client. Öffnen Sie eine Arbeitskopie oder eine Repository-URL. Laden Sie das Protokoll, wählen Sie zwei Revisionen aus und vergleichen Sie sie. Gelöschte Dateien werden beim Export übersprungen.
 
+## Sprache · JSON
+
+**Einstellungen → Sprachordner öffnen** → `de-DE.json` → **Übersetzungen neu laden**
+
 Um Übersetzungen zu bearbeiten, öffnen Sie den Sprachordner in den Einstellungen. Bearbeiten Sie die JSON-Datei für Ihre Sprache, lassen Sie die nummerierten Platzhalter unverändert und laden Sie dann die Übersetzungen neu.
+
+Um eine Sprache hinzuzufügen, kopiere [`da-DK.json`](../examples/da-DK.json) in diesen Ordner. Klicke auf **Übersetzungen neu laden**, schließe die Einstellungen und wähle **Dansk (da-DK)** aus.
 
 [`de-DE.json`](../../src/CompareRevisions.Core/Locales/de-DE.json)
 

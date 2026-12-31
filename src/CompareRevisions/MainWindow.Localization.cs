@@ -6,14 +6,39 @@ namespace CompareRevisions;
 
 public partial class MainWindow
 {
-    internal static readonly string[] LanguageCodes=["auto","zh-CN","en-US",..Strings.Languages
-        .Except(["zh-CN","en-US"]).Order(StringComparer.Ordinal)];
-    private static void LoadLanguage(string language)
+    internal string[] LanguageCodes { get; private set; } = [];
+    private bool _updatingLanguages;
+
+    private void PopulateLanguages()
     {
-        Strings.Select(language);
-        try { Strings.Reload(LocalSettings.LanguageDirectory); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or FormatException or InvalidDataException)
-        { /* Invalid overrides fall back to the bundled translation on startup. */ }
+        _updatingLanguages = true;
+        try
+        {
+            LanguageCodes = ["auto","zh-CN","en-US",..Strings.Languages
+                .Except(["zh-CN","en-US"]).Order(StringComparer.Ordinal)];
+            // The first item uses a dynamic resource for "System".
+            while (LanguageBox.Items.Count > 1)
+                LanguageBox.Items.RemoveAt(LanguageBox.Items.Count - 1);
+            foreach (var code in LanguageCodes.Skip(1))
+            {
+                string name = Strings.NativeName(code);
+                var item = new ComboBoxItem { Content = Strings.IsBuiltIn(code) ? name : $"{name} ({code})" };
+                ToolTip.SetTip(item, $"{name} · {code}");
+                LanguageBox.Items.Add(item);
+            }
+            int index = Array.FindIndex(LanguageCodes, x=>x.Equals(_settings.Language, StringComparison.OrdinalIgnoreCase));
+            LanguageBox.SelectedIndex = Math.Max(0, index);
+            _settings.Language = LanguageCodes[LanguageBox.SelectedIndex];
+        }
+        finally { _updatingLanguages = false; }
+    }
+
+    internal void ReloadLanguages()
+    {
+        Strings.Reload(LocalSettings.LanguageDirectory);
+        PopulateLanguages();
+        Strings.Select(_settings.Language);
+        RefreshTranslations();
     }
 
     private static void ApplyResources()
@@ -43,13 +68,13 @@ public partial class MainWindow
 
     private void LanguageChanged(object? sender,SelectionChangedEventArgs e)
     {
-        if (!_ready || !IsIdle || LanguageBox.SelectedIndex < 0) return;
+        if (!_ready || _updatingLanguages || !IsIdle || LanguageBox.SelectedIndex < 0) return;
         _settings.Language = LanguageCodes[LanguageBox.SelectedIndex];
-        LoadLanguage(_settings.Language);
+        Strings.Select(_settings.Language);
         RefreshTranslations();
     }
 
-    internal void RefreshTranslations()
+    private void RefreshTranslations()
     {
         var selected = SelectedRows.Select(x=>x.Value).ToHashSet();
         ApplyResources();

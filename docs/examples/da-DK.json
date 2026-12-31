@@ -1,0 +1,16 @@
+{
+  "NativeName": "Dansk",
+  "Settings": "Indstillinger",
+  "Language": "Sprog",
+  "OpenLanguages": "Åbn sprogmappen",
+  "ReloadLanguages": "Genindlæs oversættelser",
+  "Save": "Gem",
+  "Cancel": "Annuller",
+  "Browse": "Gennemse",
+  "LoadLog": "Hent log",
+  "History": "Historik",
+  "Loaded": "{0} logposter indlæst",
+  "Compare": "Sammenlign",
+  "SearchFiles": "Søg efter fil eller sti",
+  "Export": "Eksportér ændringer"
+}

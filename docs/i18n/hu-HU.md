@@ -16,7 +16,13 @@ A macOS buildek aláíratlanok, és nem tesztelték őket Mac-en.
 
 Bontsa ki az archívumot, és telepítse a Subversion parancssori klienst. Nyisson meg egy működő másolatot vagy tárhely URL-címét. Töltse be a naplót, válasszon ki két változatot, és hasonlítsa össze őket. A törölt fájlok kimaradnak az exportálás során.
 
+## Nyelv · JSON
+
+**Beállítások elemre → Nyissa meg a nyelvi mappát** → `hu-HU.json` → **Fordítások újratöltése**
+
 A fordítások szerkesztéséhez nyissa meg a nyelvi mappát a Beállításokban. Szerkessze a nyelvének megfelelő JSON-fájlt, ne változtassa meg a számozott helyőrzőket, majd töltse be újra a fordításokat.
+
+Új nyelv hozzáadásához másolja a [`da-DK.json`](../examples/da-DK.json) fájlt ebbe a mappába. Kattintson a **Fordítások újratöltése** gombra, zárja be a beállításokat, majd válassza a **Dansk (da-DK)** lehetőséget.
 
 [`hu-HU.json`](../../src/CompareRevisions.Core/Locales/hu-HU.json)
 

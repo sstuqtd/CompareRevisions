@@ -10,9 +10,9 @@ import tarfile
 import xml.etree.ElementTree as ET
 import zipfile
 
-DIST = Path(__file__).resolve().parents[1] / "dist"
-APP = "CompareRevisions"
 ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+APP = "CompareRevisions"
 VERSION = ET.parse(ROOT / "Directory.Build.props").findtext("./PropertyGroup/Version")
 ARM64, X64 = 0x0100000C, 0x01000007
 
@@ -34,7 +34,12 @@ def validate_docs(read, label):
                 raise ValueError(f"{label}: missing {asset} link in {name}")
         if name.startswith("README") and not all(f"]({p})" in text for p in guides):
             raise ValueError(f"{label}: incomplete language menu in {name}")
-    for name in ["LICENSE", "DEVELOPMENT.md", "docs/screenshots/compare-zh.png", "docs/screenshots/compare-en.png"]:
+        sample = "docs/examples/da-DK.json" if name.startswith("README") else "../examples/da-DK.json"
+        if f"]({sample})" not in text or f"/releases/tag/v{VERSION})" not in text:
+            raise ValueError(f"{label}: missing language example or release notes in {name}")
+    for name in ["LICENSE", "DEVELOPMENT.md", "docs/examples/da-DK.json",
+                 "docs/screenshots/languages-zh.png", "docs/screenshots/languages-en.png",
+                 "docs/screenshots/compare-zh.png", "docs/screenshots/compare-en.png"]:
         if read(name) != (ROOT / name).read_bytes():
             raise ValueError(f"{label}: unexpected contents of {name}")
     print(f"PASS {label} documentation and v{VERSION} links for {len(languages)} locales")

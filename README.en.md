@@ -20,7 +20,9 @@ Extract the archive for your platform and install the SVN command-line client se
 
 All Windows, macOS and Linux packages include **48 interface languages**. Choose a language in the top-right menu or follow the system language. The new translations are machine-assisted. Corrections are welcome.
 
-To customize the wording, select **Settings → Open language folder**. Edit the UTF-8 JSON file for your language, keeping keys and placeholders such as `{0}` intact. Save it and click **Reload translations**. Delete the local file and reload to restore the built-in text.
+**Want to change a label or add your language?** Choose **Settings → Open language folder**, edit or add a JSON file, then click **Reload translations**. No build or restart is needed.
+
+[Edit an existing translation](#edit-an-existing-translation) · [Add a language](#add-a-language) · [Danish example](docs/examples/da-DK.json)
 
 [English](#run) · [简体中文](README.md#快速开始)
 
@@ -86,6 +88,32 @@ Use **Export changes** or Ctrl/⌘ + E. Choose all eligible changes, filtered re
 **Deletions are always skipped**, including in A-only and two-sided exports. They remain visible in the comparison. Equal, ignored and failed entries are also excluded. Selecting only deleted entries produces no output. `changes.csv` uses the current interface language. `manifest.json` uses stable field names. Both may contain private paths or configuration. Review them before sharing.
 
 Files come from `svn cat --ignore-keywords`. Comparison rules never alter the exported bytes. The manifests identify changes to SVN properties. Exports do not restore working copy metadata, property values or executable bits.
+
+## Edit an existing translation
+
+1. Choose your language at the top right. Go to **Settings → Language → Open language folder**. The first visit creates a copy of the active translation, such as `en-US.json`. Existing files are preserved.
+2. Open the file in a text editor. Change the values on the right and save as UTF-8. This complete example overrides just two strings. You can also replace their values in the full template.
+
+```json
+{
+  "SearchFiles": "Find a file or path",
+  "Loaded": "Loaded {0} commits"
+}
+```
+
+3. Click **Reload translations** and close Settings. Check the search prompt above the file list. Missing keys use the built-in translation. To reset the wording, move the file out of the language folder and reload.
+
+![The Open language folder and Reload translations buttons in Settings](docs/screenshots/languages-en.png)
+
+## Add a language
+
+1. Save the [Danish example](docs/examples/da-DK.json) or copy `da-DK.json` from the extracted package’s `docs/examples` folder. Place the file directly in the folder opened by **Settings → Open language folder**.
+2. Click **Reload translations**, close Settings and select **Dansk (da-DK)** at the top right. The Compare button now reads **Sammenlign**. The sample is a partial translation. Missing entries use English. The app remembers your choice on restart.
+3. To make your own pack, name the file after its language code, such as `da-DK.json` or `sr-Latn-RS.json`. Set `NativeName` to the language’s name in that language. Start with a few labels or switch to English and open the language folder to copy the complete `en-US.json` template. Reusing an existing code overrides that language.
+
+**If a file fails to load**, check the filename and error in Settings. Use one UTF-8 JSON object with unique keys. Keep placeholders such as `{0}`, `{1}` and `{0:X}` intact. You can change their order. Each file can be up to 1 MiB. A broken edit keeps the last valid translation for this session while other valid files still load.
+
+Move a custom pack out of the folder and reload to remove it. Removing the active pack switches back to System. Share only the translation JSON. Your `settings.json` can contain private paths.
 
 ## Scope and local data
 

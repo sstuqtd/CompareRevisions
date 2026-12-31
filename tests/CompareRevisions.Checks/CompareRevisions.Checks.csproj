@@ -4,5 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/CompareRevisions.Core/CompareRevisions.Core.csproj" />
+    <None Include="../../docs/examples/da-DK.json" Link="da-DK.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -16,7 +16,13 @@ Ang mga macOS build ay hindi nalagdaan at hindi pa nasubok sa isang Mac.
 
 I-extract ang archive at i-install ang Subversion command-line client. Magbukas ng gumaganang kopya o URL ng repositoryo. I-load ang log, pumili ng dalawang rebisyon at ihambing ang mga ito. Nilaktawan ang mga tinanggal na file sa panahon ng pag-export.
 
+## Wika · JSON
+
+**Mga setting → Buksan ang folder ng wika** → `fil-PH.json` → **I-reload ang mga pagsasalin**
+
 Upang mag-edit ng mga pagsasalin, buksan ang folder ng wika sa Mga Setting. I-edit ang JSON file para sa iyong wika, panatilihing hindi nagbabago ang mga may numerong placeholder, pagkatapos ay i-reload ang mga pagsasalin.
+
+Upang magdagdag ng wika, kopyahin ang [`da-DK.json`](../examples/da-DK.json) sa folder na ito. I-click ang **I-reload ang mga pagsasalin**, isara ang mga setting at piliin ang **Dansk (da-DK)**.
 
 [`fil-PH.json`](../../src/CompareRevisions.Core/Locales/fil-PH.json)
 

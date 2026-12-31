@@ -16,7 +16,13 @@ MacOS konstruksiyaları imzasızdır və Mac-da sınaqdan keçirilməyib.
 
 Arxivi çıxarın və Subversion komanda xətti müştərisini quraşdırın. İşləyən nüsxə və ya anbar URL-sini açın. Jurnal yükləyin, iki düzəliş seçin və onları müqayisə edin. Silinmiş fayllar ixrac zamanı atlanır.
 
+## Dil · JSON
+
+**Parametrlər → Dil qovluğunu açın** → `az-AZ.json` → **Tərcümələri yenidən yükləyin**
+
 Tərcümələri redaktə etmək üçün Parametrlərdə dil qovluğunu açın. Diliniz üçün JSON faylını redaktə edin, nömrələnmiş yertutanları dəyişmədən saxlayın, sonra tərcümələri yenidən yükləyin.
+
+Yeni dil əlavə etmək üçün [`da-DK.json`](../examples/da-DK.json) faylını bu qovluğa köçürün. **Tərcümələri yenidən yükləyin** düyməsini basın, parametrləri bağlayın və **Dansk (da-DK)** seçin.
 
 [`az-AZ.json`](../../src/CompareRevisions.Core/Locales/az-AZ.json)
 

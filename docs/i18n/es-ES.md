@@ -16,7 +16,13 @@ Las compilaciones de macOS no están firmadas y no se han probado en una Mac.
 
 Extraiga el archivo e instale el cliente de línea de comandos de Subversion. Abra una copia de trabajo o una URL del repositorio. Cargue el registro, seleccione dos revisiones y compárelas. Los archivos eliminados se omiten durante la exportación.
 
+## Idioma · JSON
+
+**Configuración → Abrir carpeta de idioma** → `es-ES.json` → **Recargar traducciones**
+
 Para editar traducciones, abra la carpeta de idioma en Configuración. Edite el archivo JSON para su idioma, mantenga los marcadores de posición numerados sin cambios y luego vuelva a cargar las traducciones.
+
+Para añadir un idioma, copia [`da-DK.json`](../examples/da-DK.json) en esta carpeta. Pulsa **Recargar traducciones**, cierra los ajustes y selecciona **Dansk (da-DK)**.
 
 [`es-ES.json`](../../src/CompareRevisions.Core/Locales/es-ES.json)
 

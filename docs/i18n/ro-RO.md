@@ -16,7 +16,13 @@ Compilările macOS sunt nesemnate și nu au fost testate pe un Mac.
 
 Extrageți arhiva și instalați clientul de linie de comandă Subversion. Deschideți o copie de lucru sau o adresă URL a depozitului. Încărcați jurnalul, selectați două versiuni și comparați-le. Fișierele șterse sunt omise în timpul exportului.
 
+## Limba · JSON
+
+**Setări → Deschideți folderul de limbă** → `ro-RO.json` → **Reîncărcați traducerile**
+
 Pentru a edita traducerile, deschideți folderul de limbă din Setări. Editați fișierul JSON pentru limba dvs., păstrați substituenții numerotați neschimbați, apoi reîncărcați traducerile.
+
+Pentru a adăuga o limbă, copiază [`da-DK.json`](../examples/da-DK.json) în acest dosar. Apasă pe **Reîncărcați traducerile**, închide setările și alege **Dansk (da-DK)**.
 
 [`ro-RO.json`](../../src/CompareRevisions.Core/Locales/ro-RO.json)
 

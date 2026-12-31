@@ -16,7 +16,13 @@ Uundaji wa macOS haujasainiwa na haujajaribiwa kwenye Mac.
 
 Toa kumbukumbu na usakinishe mteja wa safu ya amri ya Ubadilishaji. Fungua nakala inayofanya kazi au URL ya hazina. Pakia logi, chagua marekebisho mawili na ulinganishe. Faili zilizofutwa kurukwa wakati wa kuhamisha.
 
+## Lugha · JSON
+
+**Mipangilio → Fungua folda ya lugha** → `sw-KE.json` → **Pakia upya tafsiri**
+
 Ili kuhariri tafsiri, fungua folda ya lugha katika Mipangilio. Hariri faili ya JSON ya lugha yako, weka vishikilia nafasi vilivyo na nambari bila kubadilika, kisha upakie upya tafsiri.
+
+Ili kuongeza lugha, nakili [`da-DK.json`](../examples/da-DK.json) kwenye folda hii. Bofya **Pakia upya tafsiri**, funga mipangilio kisha uchague **Dansk (da-DK)**.
 
 [`sw-KE.json`](../../src/CompareRevisions.Core/Locales/sw-KE.json)
 

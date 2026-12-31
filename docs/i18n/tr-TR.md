@@ -16,7 +16,13 @@ MacOS sürümleri imzasızdır ve Mac'te test edilmemiştir.
 
 Arşivi çıkarın ve Subversion komut satırı istemcisini yükleyin. Çalışan bir kopya veya depo URL'si açın. Günlüğü yükleyin, iki revizyon seçin ve bunları karşılaştırın. Dışa aktarma sırasında silinen dosyalar atlanır.
 
+## Dil · JSON
+
+**Ayarlar → Dil klasörünü aç** → `tr-TR.json` → **Çevirileri yeniden yükle**
+
 Çevirileri düzenlemek için Ayarlar'da dil klasörünü açın. JSON dosyasını dilinize göre düzenleyin, numaralı yer tutucuları değiştirmeden bırakın ve ardından çevirileri yeniden yükleyin.
+
+Yeni bir dil eklemek için [`da-DK.json`](../examples/da-DK.json) dosyasını bu klasöre kopyalayın. **Çevirileri yeniden yükle** düğmesine tıklayın, ayarları kapatın ve **Dansk (da-DK)** dilini seçin.
 
 [`tr-TR.json`](../../src/CompareRevisions.Core/Locales/tr-TR.json)
 

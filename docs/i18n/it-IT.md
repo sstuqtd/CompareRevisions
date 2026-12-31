@@ -16,7 +16,13 @@ Le build di macOS non sono firmate e non sono state testate su un Mac.
 
 Estrai l'archivio e installa il client della riga di comando Subversion. Apri una copia funzionante o l'URL del repository. Carica il log, seleziona due revisioni e confrontale. I file eliminati vengono saltati durante l'esportazione.
 
+## Lingua · JSON
+
+**Impostazioni → Apri la cartella della lingua** → `it-IT.json` → **Ricarica le traduzioni**
+
 Per modificare le traduzioni, apri la cartella della lingua in Impostazioni. Modifica il file JSON per la tua lingua, mantieni invariati i segnaposto numerati, quindi ricarica le traduzioni.
+
+Per aggiungere una lingua, copia [`da-DK.json`](../examples/da-DK.json) in questa cartella. Fai clic su **Ricarica le traduzioni**, chiudi le impostazioni e scegli **Dansk (da-DK)**.
 
 [`it-IT.json`](../../src/CompareRevisions.Core/Locales/it-IT.json)
 

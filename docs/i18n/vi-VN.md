@@ -16,7 +16,13 @@ Các bản dựng macOS chưa được ký và chưa được thử nghiệm tr�
 
 Giải nén kho lưu trữ và cài đặt ứng dụng khách dòng lệnh Subversion. Mở một bản sao làm việc hoặc URL kho lưu trữ. Tải nhật ký, chọn hai bản sửa đổi và so sánh chúng. Các tập tin đã xóa sẽ bị bỏ qua trong quá trình xuất.
 
+## Ngôn ngữ · JSON
+
+**Cài đặt → Mở thư mục ngôn ngữ** → `vi-VN.json` → **Tải lại bản dịch**
+
 Để chỉnh sửa bản dịch, hãy mở thư mục ngôn ngữ trong Cài đặt. Chỉnh sửa tệp JSON cho ngôn ngữ của bạn, giữ nguyên phần giữ chỗ được đánh số, sau đó tải lại bản dịch.
+
+Để thêm ngôn ngữ, hãy sao chép [`da-DK.json`](../examples/da-DK.json) vào thư mục này. Nhấn **Tải lại bản dịch**, đóng phần cài đặt và chọn **Dansk (da-DK)**.
 
 [`vi-VN.json`](../../src/CompareRevisions.Core/Locales/vi-VN.json)
 

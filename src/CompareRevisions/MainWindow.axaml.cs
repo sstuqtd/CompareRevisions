@@ -35,12 +35,11 @@ public partial class MainWindow : Window
     public MainWindow(string? startupTarget)
     {
         _cache = new RevisionCache(_svn);
-        LoadLanguage(_settings.Language);
+        Strings.Reload(LocalSettings.LanguageDirectory);
+        Strings.Select(_settings.Language);
         ApplyResources();
         InitializeComponent();
-        foreach (var code in LanguageCodes.Skip(1))
-            LanguageBox.Items.Add(new ComboBoxItem {Content=Strings.NativeName(code)});
-        LanguageBox.SelectedIndex = Math.Max(0,Array.IndexOf(LanguageCodes,_settings.Language));
+        PopulateLanguages();
         TranslateHeaders();
         BuildFilters();
         BinaryMode.IsChecked = true;

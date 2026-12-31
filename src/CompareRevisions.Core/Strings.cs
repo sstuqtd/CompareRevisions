@@ -1,20 +1,21 @@
 using System.Globalization;
-using System.Reflection;
 using System.Text.Json;
 
 namespace CompareRevisions.Core;
 
 /// <summary>Shared UI, diagnostics and manifest translations. Never translate repository data.</summary>
-public static class Strings
+public static partial class Strings
 {
     private static readonly CultureInfo SystemLanguage = CultureInfo.CurrentUICulture;
-    private static readonly Dictionary<string,Dictionary<string,string>> Catalogs = Load();
+    private static readonly Dictionary<string,Dictionary<string,string>> BuiltIn = Load();
+    private static Dictionary<string,Dictionary<string,string>> Catalogs = BuiltIn;
     private static string _active = DefaultLanguage();
 
     public static IReadOnlyDictionary<string,string> Current { get; private set; } = Catalogs[_active];
     public static string Language => _active;
     public static IEnumerable<string> Languages => Catalogs.Keys;
     public static string NativeName(string language) => Catalogs[language]["NativeName"];
+    public static bool IsBuiltIn(string language) => BuiltIn.ContainsKey(language);
     private static string DefaultLanguage() => Resolve(SystemLanguage);
 
     public static string Resolve(CultureInfo culture)
@@ -41,7 +42,8 @@ public static class Strings
 
     public static void Select(string? language)
     {
-        _active = language != null && Catalogs.ContainsKey(language) ? language : DefaultLanguage();
+        _active = language != null && Catalogs.ContainsKey(language)
+            ? CultureInfo.GetCultureInfo(language).Name : DefaultLanguage();
         Current=Catalogs[_active];
         var culture = CultureInfo.GetCultureInfo(_active);
         CultureInfo.DefaultThreadCurrentUICulture = culture;
@@ -51,43 +53,14 @@ public static class Strings
     public static void CreateTemplate(string directory)
     {
         Directory.CreateDirectory(directory);
-        var path=Path.Combine(directory,Language+".json");
+        var path=Path.Combine(directory,LanguageFile);
         if (File.Exists(path)) return;
         using var file=new FileStream(path,FileMode.CreateNew,FileAccess.Write);
-        JsonSerializer.Serialize(file,Catalogs[Language],new JsonSerializerOptions {
+        JsonSerializer.Serialize(file,BuiltIn.GetValueOrDefault(Language,Catalogs[Language]),new JsonSerializerOptions {
             WriteIndented=true, Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
     }
 
-    public static void Reload(string directory)
-    {
-        var path=Path.Combine(directory,Language+".json");
-        var merged=new Dictionary<string,string>(Catalogs[Language]);
-        if (File.Exists(path))
-        {
-            using var file=File.OpenRead(path);
-            if (file.Length>1024*1024) throw new InvalidDataException(path);
-            var edits=JsonSerializer.Deserialize<Dictionary<string,string>>(file,
-                new JsonSerializerOptions { AllowDuplicateProperties=false }) ?? throw new InvalidDataException(path);
-            foreach (var (key,value) in edits)
-            {
-                if (!merged.TryGetValue(key,out var original)) continue;
-                if (string.IsNullOrWhiteSpace(value) || value.Length>4096 ||
-                    !Tokens(original).SequenceEqual(Tokens(value)) ||
-                    key=="CsvHeader" && (value.Split(',').Length!=12 || value.IndexOfAny(['\r','\n'])>=0 ||
-                        value.Split(',').Any(x=>x.TrimStart().FirstOrDefault() is '=' or '+' or '-' or '@')))
-                    throw new InvalidDataException(key);
-                merged[key]=value;
-            }
-        }
-        Current=merged;
 
-        static IEnumerable<string> Tokens(string text)
-        {
-            System.Text.CompositeFormat.Parse(text);
-            return System.Text.RegularExpressions.Regex.Matches(text,@"\{[^{}]*\}|[{}]")
-                .Select(x=>x.Value).Order(StringComparer.Ordinal);
-        }
-    }
     public static string T(string key, params object?[] args)
     {
         string template = Current.TryGetValue(key, out var value) ? value : Catalogs["en-US"][key];

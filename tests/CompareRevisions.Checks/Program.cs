@@ -5,7 +5,7 @@ using static CompareRevisions.Checks.Fixture;
 
 namespace CompareRevisions.Checks;
 
-internal static class Program
+internal static partial class Program
 {
     private static int _assertions;
     private static void Check(bool ok, string name)
@@ -31,6 +31,7 @@ internal static class Program
             System.Text.CompositeFormat.Parse(Strings.Current[p.Key]).MinimumArgumentCount),"localization parameters match");
         Strings.Select("zh-CN");
         using var fixture = new Fixture();
+        CheckLanguagePacks(fixture.Base);
         foreach (var code in Strings.Languages)
         {
             Strings.Select(code);
