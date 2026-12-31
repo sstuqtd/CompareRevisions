@@ -1,2 +1,4 @@
 # CompareRevisions
-Browse SVN history, compare two committed revisions and export changed files. The top-right menu switches between System, 简体中文 and English. Switching languages keeps your selection and report. SVN messages, paths, authors and file contents retain their original text.
+A cross-platform SVN revision comparison tool with smart filtering, visual diffs, and selective file export.
+
+A cross-platform desktop tool for comparing SVN revisions, featuring binary, CRC, and rule-based comparison, customizable ignore filters, side-by-side text and image previews, and selective export of changed files.
